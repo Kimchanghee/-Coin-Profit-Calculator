@@ -21,7 +21,7 @@ npm run smoke:calculator
 npm run build:cloudflare
 ```
 
-The Cloudflare command repeats typecheck and smoke tests, runs Vite, and packages the fresh dist/ directory into **releases/profitcalc-restored.zip inside this repository**. releases/ and dist/ are ignored by Git. No commit, upload or deployment is performed by the build.
+The Cloudflare command repeats typecheck and smoke tests, runs Vite, finishes guides and the sitemap with link checks (scripts/finish-dist.mjs), and packages the fresh dist/ directory into **releases/profitcalc-restored.zip inside this repository**. releases/ and dist/ are ignored by Git. No commit, upload or deployment is performed by the build.
 
 The packager dynamically verifies that ZIP entry count matches the dist file count. The current build contains 19 files; this is an observation, not a hard-coded count requirement. It checks that _headers exists, that no _redirects file or rejected HTML header glob is present, that noindex headers remain scoped to the final `/discover` route and its direct file URL, that archive paths use forward slashes, and that files have no dist/ wrapper.
 

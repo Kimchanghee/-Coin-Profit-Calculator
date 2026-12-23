@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Liquidation price: how close a leveraged position really is | ProfitCalc</title>
+<meta name="description" content="Approximate liquidation price from maintenance margin, and why isolated-margin math overstates the room that a 50× position actually has."/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<meta name="google-adsense-account" content="ca-pub-4490818204529253"/>
+<link rel="canonical" href="https://profitcalc.tech/guides/liquidation-price-basics/"/>
+<meta property="og:type" content="article"/><meta property="og:title" content="Liquidation price: how close a leveraged position really is"/>
+<meta property="og:description" content="Approximate liquidation price from maintenance margin, and why isolated-margin math overstates the room that a 50× position actually has."/><meta property="og:url" content="https://profitcalc.tech/guides/liquidation-price-basics/"/>
+<meta property="og:site_name" content="ProfitCalc"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Liquidation price: how close a leveraged position really is", "description": "Approximate liquidation price from maintenance margin, and why isolated-margin math overstates the room that a 50× position actually has.", "inLanguage": "en", "author": {"@type": "Organization", "name": "ProfitCalc"}, "publisher": {"@type": "Organization", "name": "ProfitCalc"}, "datePublished": "2026-12-09", "dateModified": "2026-12-09", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://profitcalc.tech/guides/liquidation-price-basics/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ProfitCalc", "item": "https://profitcalc.tech/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://profitcalc.tech/guides/"}, {"@type": "ListItem", "position": 3, "name": "Liquidation price: how close a leveraged position really is", "item": "https://profitcalc.tech/guides/liquidation-price-basics/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4490818204529253" crossorigin="anonymous"></script>
+<style id="guide-20261209">
+.g-wrap{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 4rem;color:#d1d5db;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.75;font-size:1.02rem}
+.g-wrap h1{font-size:2rem;line-height:1.25;color:#fff;margin:0 0 .75rem}
+.g-wrap h2{font-size:1.35rem;color:hsl(180 90% 65%);margin:2.2rem 0 .75rem;line-height:1.35}
+.g-wrap h3{font-size:1.08rem;color:#f3f4f6;margin:1.5rem 0 .5rem}
+.g-wrap p{margin:0 0 1rem}
+.g-wrap ul,.g-wrap ol{margin:0 0 1rem 1.3rem;padding:0}
+.g-wrap li{margin-bottom:.4rem}
+.g-wrap a{color:#5eead4}
+.g-wrap code{background:#111827;border:1px solid #1f2937;border-radius:4px;padding:.1rem .35rem;font-size:.92em;color:#a5f3fc}
+.g-wrap pre{background:#0b1220;border:1px solid #1f2937;border-radius:8px;padding:1rem;overflow-x:auto;margin:0 0 1.2rem}
+.g-wrap pre code{background:none;border:0;padding:0;color:#cbd5e1;font-size:.9rem}
+.g-wrap table{width:100%;border-collapse:collapse;margin:0 0 1.3rem;font-size:.95rem}
+.g-wrap th,.g-wrap td{border:1px solid #374151;padding:.5rem .6rem;text-align:left;vertical-align:top}
+.g-wrap th{background:#111827;color:#fff}
+.g-wrap blockquote{border-left:3px solid hsl(180 90% 65%);background:#0b1220;padding:.75rem 1rem;margin:0 0 1.2rem;color:#cbd5e1}
+.g-wrap .lead{font-size:1.08rem;color:#e5e7eb}
+.g-wrap .meta{color:#9ca3af;font-size:.88rem;margin-bottom:1.8rem}
+.g-wrap .cta{display:inline-block;margin:0 0 1.6rem;padding:.6rem 1rem;border-radius:8px;background:hsl(180 90% 40%);color:#001;text-decoration:none;font-weight:700}
+.g-wrap .related{margin-top:2.5rem;border-top:1px solid #1f2937;padding-top:1.2rem}
+.g-wrap .related h2{font-size:1.1rem;margin-top:0}
+@media(max-width:640px){.g-wrap h1{font-size:1.55rem}.g-wrap h2{font-size:1.18rem}.g-wrap table{display:block;overflow-x:auto}}
+</style>
+</head><body class="bg-black">
+<main>
+<nav><a href="/">ProfitCalc calculator</a><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<div class="g-wrap">
+<p class="meta"><a href="/">ProfitCalc</a> › <a href="/guides/">Guides</a> › Liquidation price: how close a leveraged position really is</p>
+<h1>Liquidation price: how close a leveraged position really is</h1>
+<a class="cta" href="/">Open the calculator →</a>
+<p class="lead">Liquidation price is the price at which the venue closes your position because the margin is no longer enough to cover the loss. It is the hard boundary of a leveraged trade, and the most commonly miscalculated number: it depends on the maintenance-margin requirement, not just on leverage, and it sits much closer than "1 divided by leverage" suggests.</p>
+
+<h2>The approximation</h2>
+<pre><code>Long:   liq ≈ entry × (1 − 1/L + mm)
+Short:  liq ≈ entry × (1 + 1/L − mm)
+
+L  = leverage,  mm = maintenance margin rate (e.g. 0.5%)</code></pre>
+<p>The <code>1/L</code> term is the room your initial margin buys. The <code>mm</code> term is the maintenance margin the venue insists on keeping — it shrinks that room slightly. Fees and funding reduce it further, which the approximation above ignores.</p>
+
+<table>
+<thead><tr><th>Leverage</th><th>Initial margin on $10,000 notional</th><th>Approx. long liq (entry $50,000, mm 0.5%)</th><th>Price move</th></tr></thead>
+<tbody>
+<tr><td>2×</td><td>$5,000</td><td>$25,250</td><td>−49.5%</td></tr>
+<tr><td>5×</td><td>$2,000</td><td>$40,250</td><td>−19.5%</td></tr>
+<tr><td>10×</td><td>$1,000</td><td>$45,250</td><td>−9.5%</td></tr>
+<tr><td>25×</td><td>$400</td><td>$48,250</td><td>−3.5%</td></tr>
+<tr><td>50×</td><td>$200</td><td>$49,250</td><td>−1.5%</td></tr>
+<tr><td>100×</td><td>$100</td><td>$49,750</td><td>−0.5%</td></tr>
+</tbody></table>
+
+<h2>Why the simple rule understates risk</h2>
+<p>"At 10× you are liquidated if price falls 10%" ignores three things:</p>
+<ol>
+<li><strong>Maintenance margin.</strong> The venue closes you before the margin is fully gone, at the point where remaining equity equals the maintenance requirement. That is 0.5% earlier in the example.</li>
+<li><strong>Fees already paid.</strong> The entry fee left your account at fill. Your equity at the start is margin minus that fee, so the liquidation distance is slightly shorter than the formula suggests.</li>
+<li><strong>Funding.</strong> Every funding payment reduces equity. A position that survives on price can still be liquidated by accumulated funding.</li>
+</ol>
+
+<h2>Isolated versus cross margin</h2>
+<table>
+<thead><tr><th>Mode</th><th>Collateral</th><th>Liquidation</th><th>Risk</th></tr></thead>
+<tbody>
+<tr><td>Isolated</td><td>Only that position's margin</td><td>When that margin is exhausted</td><td>Loss capped at the position's margin</td></tr>
+<tr><td>Cross</td><td>Whole account balance</td><td>When total account equity falls below requirements</td><td>One position can consume the entire account</td></tr>
+</tbody></table>
+<p>Cross margin pushes the liquidation price further away and makes it far more consequential when it is reached. Isolated margin is easier to reason about and is what a per-trade risk model should assume.</p>
+
+<h2>Smart liquidation, insurance funds and partial closes</h2>
+<p>Most large venues do not liquidate the whole position at one price. They reduce it in steps as the margin ratio deteriorates, and they may use an insurance fund or auto-deleveraging system when the market gaps past the liquidation price. Practical implications:</p>
+<ul>
+<li>The price you see quoted as "liquidation price" is an estimate of the first reduction, not a guarantee of a single exit.</li>
+<li>In fast markets with thin books, the fill can be substantially worse than the liquidation price.</li>
+<li>Fees on the forced close are taken from the remaining margin.</li>
+</ul>
+
+<h2>Using the number properly</h2>
+<ol>
+<li>Compute the liquidation price for the position you are about to open, at the leverage you actually selected.</li>
+<li>Compare it with a plausible adverse excursion, not with your stop. In crypto, intraday wicks of 3–5% are routine.</li>
+<li>If the liquidation price is inside that excursion, reduce leverage or size — not the stop.</li>
+<li>Recheck after fees and any expected funding, since both move the boundary toward you.</li>
+</ol>
+
+<h2>FAQ</h2>
+<h3>Does the calculator show a liquidation price?</h3>
+<p>ProfitCalc models PnL, fees and final equity; it does not model maintenance margin or liquidation. Use the approximation here with your venue's published maintenance-margin rate.</p>
+<h3>Why does my exchange show a different liquidation price?</h3>
+<p>It includes the exact fee schedule, funding accrued, the position's mark price, and its tiered maintenance-margin table. The formula above is a close estimate, not a replacement.</p>
+<h3>Can final equity go below zero in ProfitCalc?</h3>
+<p>Yes, because the model applies no loss cap. In a real isolated-margin position, liquidation stops the loss at the remaining margin — which is why the calculator's negative numbers should be read as "this trade would have been liquidated before reaching this price".</p>
+<h3>What maintenance-margin rate should I assume?</h3>
+<p>Use the smallest tier your venue publishes, typically 0.4–0.5% for mainstream crypto pairs, and remember it rises with position size.</p>
+<p>Set your margin, leverage and prices in the <a href="/">ProfitCalc calculator</a> to see the size of the move, then check it against the liquidation distance above before sending the order.</p>
+
+<nav class="related" aria-label="Related calculation guides"><h2>Related guides</h2><ul><li><a href="/guides/roi-formula">ROI formula: what return on investment actually measures</a></li><li><a href="/guides/crypto-futures-profit-formula">Crypto futures profit formula, step by step</a></li><li><a href="/guides/leverage-roi-calculator">Leverage and ROI: why 10× does not mean 10× profit</a></li><li><a href="/guides/long-short-futures-pnl">Long versus short futures PnL</a></li></ul>
+<p><a href="/guides/">All calculation guides</a></p></nav>
+</div>
+</main>
+<footer><p><a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/about">About</a> <a href="/methodology">Methodology</a> <a href="/guides/">All guides</a></p></footer>
+</body></html>

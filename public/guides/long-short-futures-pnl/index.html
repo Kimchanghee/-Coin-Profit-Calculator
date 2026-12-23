@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Long versus short futures PnL | ProfitCalc</title>
+<meta name="description" content="The same price move produces mirror-image results depending on direction. Formulas, a side-by-side table and the break-even price for each side."/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<meta name="google-adsense-account" content="ca-pub-4490818204529253"/>
+<link rel="canonical" href="https://profitcalc.tech/guides/long-short-futures-pnl/"/>
+<meta property="og:type" content="article"/><meta property="og:title" content="Long versus short futures PnL"/>
+<meta property="og:description" content="The same price move produces mirror-image results depending on direction. Formulas, a side-by-side table and the break-even price for each side."/><meta property="og:url" content="https://profitcalc.tech/guides/long-short-futures-pnl/"/>
+<meta property="og:site_name" content="ProfitCalc"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Long versus short futures PnL", "description": "The same price move produces mirror-image results depending on direction. Formulas, a side-by-side table and the break-even price for each side.", "inLanguage": "en", "author": {"@type": "Organization", "name": "ProfitCalc"}, "publisher": {"@type": "Organization", "name": "ProfitCalc"}, "datePublished": "2026-12-09", "dateModified": "2026-12-09", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://profitcalc.tech/guides/long-short-futures-pnl/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ProfitCalc", "item": "https://profitcalc.tech/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://profitcalc.tech/guides/"}, {"@type": "ListItem", "position": 3, "name": "Long versus short futures PnL", "item": "https://profitcalc.tech/guides/long-short-futures-pnl/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4490818204529253" crossorigin="anonymous"></script>
+<style id="guide-20261209">
+.g-wrap{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 4rem;color:#d1d5db;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.75;font-size:1.02rem}
+.g-wrap h1{font-size:2rem;line-height:1.25;color:#fff;margin:0 0 .75rem}
+.g-wrap h2{font-size:1.35rem;color:hsl(180 90% 65%);margin:2.2rem 0 .75rem;line-height:1.35}
+.g-wrap h3{font-size:1.08rem;color:#f3f4f6;margin:1.5rem 0 .5rem}
+.g-wrap p{margin:0 0 1rem}
+.g-wrap ul,.g-wrap ol{margin:0 0 1rem 1.3rem;padding:0}
+.g-wrap li{margin-bottom:.4rem}
+.g-wrap a{color:#5eead4}
+.g-wrap code{background:#111827;border:1px solid #1f2937;border-radius:4px;padding:.1rem .35rem;font-size:.92em;color:#a5f3fc}
+.g-wrap pre{background:#0b1220;border:1px solid #1f2937;border-radius:8px;padding:1rem;overflow-x:auto;margin:0 0 1.2rem}
+.g-wrap pre code{background:none;border:0;padding:0;color:#cbd5e1;font-size:.9rem}
+.g-wrap table{width:100%;border-collapse:collapse;margin:0 0 1.3rem;font-size:.95rem}
+.g-wrap th,.g-wrap td{border:1px solid #374151;padding:.5rem .6rem;text-align:left;vertical-align:top}
+.g-wrap th{background:#111827;color:#fff}
+.g-wrap blockquote{border-left:3px solid hsl(180 90% 65%);background:#0b1220;padding:.75rem 1rem;margin:0 0 1.2rem;color:#cbd5e1}
+.g-wrap .lead{font-size:1.08rem;color:#e5e7eb}
+.g-wrap .meta{color:#9ca3af;font-size:.88rem;margin-bottom:1.8rem}
+.g-wrap .cta{display:inline-block;margin:0 0 1.6rem;padding:.6rem 1rem;border-radius:8px;background:hsl(180 90% 40%);color:#001;text-decoration:none;font-weight:700}
+.g-wrap .related{margin-top:2.5rem;border-top:1px solid #1f2937;padding-top:1.2rem}
+.g-wrap .related h2{font-size:1.1rem;margin-top:0}
+@media(max-width:640px){.g-wrap h1{font-size:1.55rem}.g-wrap h2{font-size:1.18rem}.g-wrap table{display:block;overflow-x:auto}}
+</style>
+</head><body class="bg-black">
+<main>
+<nav><a href="/">ProfitCalc calculator</a><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<div class="g-wrap">
+<p class="meta"><a href="/">ProfitCalc</a> › <a href="/guides/">Guides</a> › Long versus short futures PnL</p>
+<h1>Long versus short futures PnL</h1>
+<a class="cta" href="/">Open the calculator →</a>
+<p class="lead">A futures position is symmetric in size and asymmetric in outcome: the same price move that pays a long takes money from a short. The formulas are mirror images, but the costs are not — fees are charged on both sides either way, and the break-even price differs depending on direction.</p>
+
+<h2>The two formulas</h2>
+<pre><code>Long:   grossPnl = quantity × (exit − entry)
+Short:  grossPnl = quantity × (entry − exit)
+
+Both:   netPnl = grossPnl − (entry notional × f) − (exit notional × f)</code></pre>
+<p>With fixed quantity, "sell high, buy back low" is exactly the negative of "buy low, sell high" for the same two prices. The difference appears in the fees, because the exit notional is different from the entry notional once the price has moved.</p>
+
+<h2>Side-by-side, same $10,000 notional</h2>
+<p>Margin $1,000, leverage 10×, entry $50,000, fee 0.075% per side, quantity 0.2 units.</p>
+<table>
+<thead><tr><th>Exit price</th><th>Long gross PnL</th><th>Short gross PnL</th><th>Long net</th><th>Short net</th></tr></thead>
+<tbody>
+<tr><td>$46,000 (−8%)</td><td>−$800.00</td><td>+$800.00</td><td>−$814.40</td><td>+$785.60</td></tr>
+<tr><td>$48,500 (−3%)</td><td>−$300.00</td><td>+$300.00</td><td>−$314.78</td><td>+$285.23</td></tr>
+<tr><td>$50,000 (flat)</td><td>$0.00</td><td>$0.00</td><td>−$15.00</td><td>−$15.00</td></tr>
+<tr><td>$51,500 (+3%)</td><td>+$300.00</td><td>−$300.00</td><td>+$284.78</td><td>−$315.23</td></tr>
+<tr><td>$55,000 (+10%)</td><td>+$1,000.00</td><td>−$1,000.00</td><td>+$984.25</td><td>−$1,015.75</td></tr>
+</tbody></table>
+<p>Read the first row carefully. The two sides do not simply mirror each other: the long loses $814.40 while the short gains $785.60. Both paid the same $14.40 of fees, but one had them subtracted from a profit and the other added to a loss. For any pair of opposite trades at the same exit price, the two net results sum to exactly minus twice the total fees — the costs leave the pair, in full, no matter who was right.</p>
+
+<h2>Break-even is not the entry price</h2>
+<p>Neither side breaks even at the entry price. Each needs the price to move by roughly <code>2f</code> of notional in its favour:</p>
+<ul>
+<li>Long break-even exit ≈ entry × (1 + f) / (1 − f) = $50,075 at f = 0.075%</li>
+<li>Short break-even exit ≈ entry × (1 − f) / (1 + f) = $49,925</li>
+</ul>
+<p>On a $10,000 position that is about $15 of price movement — trivial in notional terms, but 1.5% of a $1,000 margin.</p>
+
+<h2>Why direction changes more than the sign</h2>
+<ul>
+<li><strong>Funding.</strong> In perpetual futures, longs pay shorts when the funding rate is positive and receive when it is negative. A direction you hold for days carries a cost (or an income) that has nothing to do with price.</li>
+<li><strong>Borrow and availability.</strong> On spot-margined or options structures, being short can require borrowing, which has its own rate.</li>
+<li><strong>Liquidation geometry.</strong> Longs are liquidated on the way down, shorts on the way up. In markets that gap upward, short liquidation cascades can move price further and faster than the equivalent long cascade.</li>
+</ul>
+
+<h2>Reading a PnL number correctly</h2>
+<ol>
+<li>Check whether the number is gross or net. Gross ignores fees and overstates the result on every trade.</li>
+<li>Check whether it is in USD or in the base asset. Inverse contracts quote PnL in the coin.</li>
+<li>Check the sign convention for shorts, especially in exports: some exchanges report a short's profit as a negative quantity of the base asset.</li>
+</ol>
+
+<h2>FAQ</h2>
+<h3>Is a short position unlimited risk?</h3>
+<p>For a leveraged futures position, no — liquidation caps the loss at the posted margin in isolated mode. For an unhedged spot short with borrowed assets, the loss is bounded only by the price rise, which is why that structure is treated differently.</p>
+<h3>Do the two sides pay the same fees?</h3>
+<p>Same rate, different amounts, because fees are charged on the entry notional and the exit notional, and those differ once price moves.</p>
+<h3>Which side has the better expected return?</h3>
+<p>Neither, before costs. Fees are symmetric in rate terms, funding is usually paid by the crowded side, and the direction you choose should come from the market view, not the arithmetic.</p>
+<p>Compare your own long and short scenarios in the <a href="/">ProfitCalc calculator</a> — flipping the direction changes the sign of gross PnL while fees stay in place.</p>
+
+<nav class="related" aria-label="Related calculation guides"><h2>Related guides</h2><ul><li><a href="/guides/roi-formula">ROI formula: what return on investment actually measures</a></li><li><a href="/guides/crypto-futures-profit-formula">Crypto futures profit formula, step by step</a></li><li><a href="/guides/leverage-roi-calculator">Leverage and ROI: why 10× does not mean 10× profit</a></li><li><a href="/guides/trading-fee-impact">Trading fees and referral payback: the number that erases small wins</a></li></ul>
+<p><a href="/guides/">All calculation guides</a></p></nav>
+</div>
+</main>
+<footer><p><a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/about">About</a> <a href="/methodology">Methodology</a> <a href="/guides/">All guides</a></p></footer>
+</body></html>

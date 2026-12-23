@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Crypto futures profit formula, step by step | ProfitCalc</title>
+<meta name="description" content="Margin × leverage to notional, notional to units, entry and exit fees, net PnL and final equity — the exact chain ProfitCalc runs."/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<meta name="google-adsense-account" content="ca-pub-4490818204529253"/>
+<link rel="canonical" href="https://profitcalc.tech/guides/crypto-futures-profit-formula/"/>
+<meta property="og:type" content="article"/><meta property="og:title" content="Crypto futures profit formula, step by step"/>
+<meta property="og:description" content="Margin × leverage to notional, notional to units, entry and exit fees, net PnL and final equity — the exact chain ProfitCalc runs."/><meta property="og:url" content="https://profitcalc.tech/guides/crypto-futures-profit-formula/"/>
+<meta property="og:site_name" content="ProfitCalc"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Crypto futures profit formula, step by step", "description": "Margin × leverage to notional, notional to units, entry and exit fees, net PnL and final equity — the exact chain ProfitCalc runs.", "inLanguage": "en", "author": {"@type": "Organization", "name": "ProfitCalc"}, "publisher": {"@type": "Organization", "name": "ProfitCalc"}, "datePublished": "2026-12-09", "dateModified": "2026-12-09", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://profitcalc.tech/guides/crypto-futures-profit-formula/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ProfitCalc", "item": "https://profitcalc.tech/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://profitcalc.tech/guides/"}, {"@type": "ListItem", "position": 3, "name": "Crypto futures profit formula, step by step", "item": "https://profitcalc.tech/guides/crypto-futures-profit-formula/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4490818204529253" crossorigin="anonymous"></script>
+<style id="guide-20261209">
+.g-wrap{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 4rem;color:#d1d5db;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.75;font-size:1.02rem}
+.g-wrap h1{font-size:2rem;line-height:1.25;color:#fff;margin:0 0 .75rem}
+.g-wrap h2{font-size:1.35rem;color:hsl(180 90% 65%);margin:2.2rem 0 .75rem;line-height:1.35}
+.g-wrap h3{font-size:1.08rem;color:#f3f4f6;margin:1.5rem 0 .5rem}
+.g-wrap p{margin:0 0 1rem}
+.g-wrap ul,.g-wrap ol{margin:0 0 1rem 1.3rem;padding:0}
+.g-wrap li{margin-bottom:.4rem}
+.g-wrap a{color:#5eead4}
+.g-wrap code{background:#111827;border:1px solid #1f2937;border-radius:4px;padding:.1rem .35rem;font-size:.92em;color:#a5f3fc}
+.g-wrap pre{background:#0b1220;border:1px solid #1f2937;border-radius:8px;padding:1rem;overflow-x:auto;margin:0 0 1.2rem}
+.g-wrap pre code{background:none;border:0;padding:0;color:#cbd5e1;font-size:.9rem}
+.g-wrap table{width:100%;border-collapse:collapse;margin:0 0 1.3rem;font-size:.95rem}
+.g-wrap th,.g-wrap td{border:1px solid #374151;padding:.5rem .6rem;text-align:left;vertical-align:top}
+.g-wrap th{background:#111827;color:#fff}
+.g-wrap blockquote{border-left:3px solid hsl(180 90% 65%);background:#0b1220;padding:.75rem 1rem;margin:0 0 1.2rem;color:#cbd5e1}
+.g-wrap .lead{font-size:1.08rem;color:#e5e7eb}
+.g-wrap .meta{color:#9ca3af;font-size:.88rem;margin-bottom:1.8rem}
+.g-wrap .cta{display:inline-block;margin:0 0 1.6rem;padding:.6rem 1rem;border-radius:8px;background:hsl(180 90% 40%);color:#001;text-decoration:none;font-weight:700}
+.g-wrap .related{margin-top:2.5rem;border-top:1px solid #1f2937;padding-top:1.2rem}
+.g-wrap .related h2{font-size:1.1rem;margin-top:0}
+@media(max-width:640px){.g-wrap h1{font-size:1.55rem}.g-wrap h2{font-size:1.18rem}.g-wrap table{display:block;overflow-x:auto}}
+</style>
+</head><body class="bg-black">
+<main>
+<nav><a href="/">ProfitCalc calculator</a><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<div class="g-wrap">
+<p class="meta"><a href="/">ProfitCalc</a> › <a href="/guides/">Guides</a> › Crypto futures profit formula, step by step</p>
+<h1>Crypto futures profit formula, step by step</h1>
+<a class="cta" href="/">Open the calculator →</a>
+<p class="lead">ProfitCalc estimates a linear, USD-denominated futures trade from an initial margin amount, a leverage multiple and two execution prices. The quantity stays fixed between entry and exit. The result is a scenario calculation, not a prediction or an exchange settlement quote.</p>
+
+<h2>Inputs and units</h2>
+<p>Use <em>I</em> for investment (initial margin in USD), <em>L</em> for leverage, <em>E</em> for entry price in USD per unit, <em>T</em> for target exit price, and <em>f</em> for the fee percentage divided by 100. Entering 0.075 means <em>f</em> = 0.00075, not 0.075. Investment is your starting capital, not the leveraged notional.</p>
+
+<h2>From margin to position quantity</h2>
+<p>The calculator computes <code>investmentValue = I × L</code>, <code>units = investmentValue / E</code>, and <code>closingValue = units × T</code>. With <em>I</em> = $1,000, <em>L</em> = 10 and <em>E</em> = $50,000, position value is $10,000 and quantity is 0.2 units. An exit at $55,000 produces a closing value of $11,000. Quantity is not recomputed at the exit.</p>
+<table>
+<thead><tr><th>Step</th><th>Formula</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Position value</td><td>I × L</td><td>$10,000</td></tr>
+<tr><td>Quantity</td><td>(I × L) ÷ E</td><td>0.2 units</td></tr>
+<tr><td>Closing value</td><td>quantity × T</td><td>$11,000</td></tr>
+</tbody></table>
+
+<h2>Directional gross PnL</h2>
+<p>For long positions, <code>grossPnl = closingValue − investmentValue</code>. For short positions, <code>grossPnl = investmentValue − closingValue</code>. The example long therefore earns $1,000 before fees. Gross PnL does not include the return of initial capital, so it must not be confused with final equity.</p>
+
+<h2>From gross PnL to final equity</h2>
+<p><code>entryFee = investmentValue × f</code> and <code>exitFee = closingValue × f</code>; <code>grossFees</code> is their sum. If referral payback is enabled, <code>paybackAmount = grossFees × (entered payback percentage ÷ 100)</code>; otherwise it is zero. Then <code>totalFees = grossFees − paybackAmount</code>, <code>netPnl = grossPnl − totalFees</code>, <code>roi = netPnl / I × 100</code>, and <code>totalValue = I + netPnl</code>.</p>
+
+<h2>Worked long example</h2>
+<p>At the prices above with a 0.075% fee and no payback, the entry fee is $7.50 and the exit fee is $8.25. Gross and total fees are $15.75. Net PnL is $984.25, ROI is 98.425% (displayed as 98.43%), and final equity is $1,984.25. With 20% payback, the hypothetical rebate is $3.15, net fees are $12.60, and net PnL is $987.40.</p>
+<table>
+<thead><tr><th>Line</th><th>No payback</th><th>20% payback</th></tr></thead>
+<tbody>
+<tr><td>Gross PnL</td><td>$1,000.00</td><td>$1,000.00</td></tr>
+<tr><td>Entry + exit fee</td><td>$15.75</td><td>$15.75</td></tr>
+<tr><td>Rebate</td><td>—</td><td>$3.15</td></tr>
+<tr><td>Net PnL</td><td>$984.25</td><td>$987.40</td></tr>
+<tr><td>Final equity</td><td>$1,984.25</td><td>$1,987.40</td></tr>
+</tbody></table>
+
+<h2>A losing case, computed the same way</h2>
+<p>Same margin and leverage, entry $50,000, exit $48,500 (−3%). Closing value is $9,700, gross PnL is −$300, fees are $7.50 + $7.275 = $14.775, net PnL is −$314.775, ROI is −31.48%, and final equity is $685.23. Two lessons: a 3% price move costs about 31% of margin at 10×, and fees are charged on the losing side too.</p>
+
+<h2>Interpreting the estimate</h2>
+<p>The "gross minus fees equals net" flow uses exactly these computed values. Currency display rounds for readability while intermediate arithmetic uses JavaScript numbers without currency rounding. A flat-price exit still incurs both trading fees. A negative final equity remains possible in this model because no exchange-specific loss cap is imposed.</p>
+
+<h2>Validation and precision</h2>
+<p>Entry and target prices, investment and leverage must be finite and positive; the fee must be finite and non-negative. Enabled payback must be between 0% and 100%. All derived arithmetic must remain finite. Both prices start blank; once either is filled, required-field validation applies. Display values are rounded, without intermediate currency rounding.</p>
+
+<h2>Model limitations</h2>
+<p>The calculation assumes a linear USD-denominated contract, fixed quantity and exact entry and exit prices. Funding, slippage, taxes, inverse contracts, maintenance margin and exchange-specific rules are excluded. Payback is hypothetical, not guaranteed. Results may show negative final equity. This is information, not financial advice.</p>
+
+<h2>FAQ</h2>
+<h3>Is the fee charged on margin or on notional?</h3>
+<p>On notional — the leveraged position value. At 10× that makes the fee cost ten times larger relative to your margin than relative to your position size, which is the most common surprise in these numbers.</p>
+<h3>Why is my exchange's PnL slightly different?</h3>
+<p>Exchanges typically include funding payments, use mark price for unrealised PnL, and may round contract quantity to a fixed tick. This model uses exact quantities and two explicit prices only.</p>
+<h3>Does leverage change the profit per price move?</h3>
+<p>Leverage scales the position size for a given margin, so a 1% price move produces a bigger dollar change — and the same percentage change of the position's value. It does not change fee percentages, only their dollar amount.</p>
+<p>Run the numbers with your own margin and prices in the <a href="/">ProfitCalc calculator</a>, then read <a href="/guides/trading-fee-impact">trading fee impact</a> if fees are deciding the trade.</p>
+
+<nav class="related" aria-label="Related calculation guides"><h2>Related guides</h2><ul><li><a href="/guides/roi-formula">ROI formula: what return on investment actually measures</a></li><li><a href="/guides/leverage-roi-calculator">Leverage and ROI: why 10× does not mean 10× profit</a></li><li><a href="/guides/long-short-futures-pnl">Long versus short futures PnL</a></li><li><a href="/guides/trading-fee-impact">Trading fees and referral payback: the number that erases small wins</a></li></ul>
+<p><a href="/guides/">All calculation guides</a></p></nav>
+</div>
+</main>
+<footer><p><a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/about">About</a> <a href="/methodology">Methodology</a> <a href="/guides/">All guides</a></p></footer>
+</body></html>

@@ -1,12 +1,19 @@
 # ProfitCalc
 
-Linear USD futures scenario calculator. Crawling and indexing are scoped to the nine URLs listed below and in sitemap.xml. The discovery map and genuine 404 response remain noindex. This file does not guarantee search visibility or AI citation.
+Linear USD futures scenario calculator. Crawling and indexing are scoped to the URLs listed below and in sitemap.xml. The discovery map and genuine 404 response remain noindex. This file does not guarantee search visibility or AI citation.
 
 - [Calculator](https://profitcalc.tech/): Futures PnL, fee and ROI calculator
-- [Crypto futures profit formula](https://profitcalc.tech/guides/crypto-futures-profit-formula): Formula and worked example
-- [Leverage and ROI](https://profitcalc.tech/guides/leverage-roi-calculator): How leverage changes ROI
-- [Long vs short PnL](https://profitcalc.tech/guides/long-short-futures-pnl): Direction-specific gross PnL
-- [Trading fees and payback](https://profitcalc.tech/guides/trading-fee-impact): Fee legs and hypothetical payback
+- [All guides](https://profitcalc.tech/guides/): Index of the calculation guides
+- [ROI formula: what return on investment actually measures](https://profitcalc.tech/guides/roi-formula/): The ROI formula with three worked examples, why it hides time, and how to compare it with annualised return and margin-based ROI on leveraged trades.
+- [Crypto futures profit formula, step by step](https://profitcalc.tech/guides/crypto-futures-profit-formula/): Margin × leverage to notional, notional to units, entry and exit fees, net PnL and final equity — the exact chain ProfitCalc runs.
+- [Leverage and ROI: why 10× does not mean 10× profit](https://profitcalc.tech/guides/leverage-roi-calculator/): Leverage multiplies price exposure but also multiplies fees as a share of your margin. Worked examples at 2×, 10× and 50× with liquidation risk.
+- [Long versus short futures PnL](https://profitcalc.tech/guides/long-short-futures-pnl/): The same price move produces mirror-image results depending on direction. Formulas, a side-by-side table and the break-even price for each side.
+- [Trading fees and referral payback: the number that erases small wins](https://profitcalc.tech/guides/trading-fee-impact/): Maker/taker fees are charged on notional, not margin. See how 0.075% per side behaves on a 2% move at 10×, and how referral payback changes net PnL.
+- [Break-even price after fees (long and short)](https://profitcalc.tech/guides/break-even-price/): The exact entry and exit prices where net PnL is zero once both fee sides are counted, with formulas and a table at several leverage levels.
+- [Perpetual funding rates: the cost that never shows in a PnL calculator](https://profitcalc.tech/guides/funding-rate-cost/): Funding is paid between longs and shorts every few hours. How to estimate the total cost of a multi-day position and when it decides the trade.
+- [Liquidation price: how close a leveraged position really is](https://profitcalc.tech/guides/liquidation-price-basics/): Approximate liquidation price from maintenance margin, and why isolated-margin math overstates the room that a 50× position actually has.
+- [Position sizing: turning a liquidation price into a risk limit](https://profitcalc.tech/guides/position-sizing-risk/): Work out how much margin a trade should use from the stop distance and the share of the account you are willing to lose, then check it against the calculator.
+- [Inverse versus linear contracts: two different PnL curves](https://profitcalc.tech/guides/inverse-vs-linear-pnl/): On inverse contracts PnL is quoted in the base coin and the maths inverts. A worked comparison with the same exposure on both contract types.
 - [About](https://profitcalc.tech/about): What the tool is and is not
 - [Methodology](https://profitcalc.tech/methodology): Full formula set and limits
 - [Privacy](https://profitcalc.tech/privacy): Analytics and data handling
@@ -19,5 +26,5 @@ This is a linear USD-denominated model with fixed units and exact entry and exit
 
 ## Data policy and citation
 - Source of figures: the formulas above, implemented in the calculator code; worked examples on the guide pages are computed from the same formulas. No market data feed is used.
-- Analytics: Google Analytics is loaded on the calculator page (see /privacy).
+- Analytics: Google Analytics is loaded on every page (see /privacy).
 - Citation: cite profitcalc.tech and the guide URL for the formula or example used.

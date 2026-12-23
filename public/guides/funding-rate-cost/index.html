@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Perpetual funding rates: the cost that never shows in a PnL calculator | ProfitCalc</title>
+<meta name="description" content="Funding is paid between longs and shorts every few hours. How to estimate the total cost of a multi-day position and when it decides the trade."/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<meta name="google-adsense-account" content="ca-pub-4490818204529253"/>
+<link rel="canonical" href="https://profitcalc.tech/guides/funding-rate-cost/"/>
+<meta property="og:type" content="article"/><meta property="og:title" content="Perpetual funding rates: the cost that never shows in a PnL calculator"/>
+<meta property="og:description" content="Funding is paid between longs and shorts every few hours. How to estimate the total cost of a multi-day position and when it decides the trade."/><meta property="og:url" content="https://profitcalc.tech/guides/funding-rate-cost/"/>
+<meta property="og:site_name" content="ProfitCalc"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Perpetual funding rates: the cost that never shows in a PnL calculator", "description": "Funding is paid between longs and shorts every few hours. How to estimate the total cost of a multi-day position and when it decides the trade.", "inLanguage": "en", "author": {"@type": "Organization", "name": "ProfitCalc"}, "publisher": {"@type": "Organization", "name": "ProfitCalc"}, "datePublished": "2026-12-09", "dateModified": "2026-12-09", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://profitcalc.tech/guides/funding-rate-cost/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ProfitCalc", "item": "https://profitcalc.tech/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://profitcalc.tech/guides/"}, {"@type": "ListItem", "position": 3, "name": "Perpetual funding rates: the cost that never shows in a PnL calculator", "item": "https://profitcalc.tech/guides/funding-rate-cost/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4490818204529253" crossorigin="anonymous"></script>
+<style id="guide-20261209">
+.g-wrap{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 4rem;color:#d1d5db;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.75;font-size:1.02rem}
+.g-wrap h1{font-size:2rem;line-height:1.25;color:#fff;margin:0 0 .75rem}
+.g-wrap h2{font-size:1.35rem;color:hsl(180 90% 65%);margin:2.2rem 0 .75rem;line-height:1.35}
+.g-wrap h3{font-size:1.08rem;color:#f3f4f6;margin:1.5rem 0 .5rem}
+.g-wrap p{margin:0 0 1rem}
+.g-wrap ul,.g-wrap ol{margin:0 0 1rem 1.3rem;padding:0}
+.g-wrap li{margin-bottom:.4rem}
+.g-wrap a{color:#5eead4}
+.g-wrap code{background:#111827;border:1px solid #1f2937;border-radius:4px;padding:.1rem .35rem;font-size:.92em;color:#a5f3fc}
+.g-wrap pre{background:#0b1220;border:1px solid #1f2937;border-radius:8px;padding:1rem;overflow-x:auto;margin:0 0 1.2rem}
+.g-wrap pre code{background:none;border:0;padding:0;color:#cbd5e1;font-size:.9rem}
+.g-wrap table{width:100%;border-collapse:collapse;margin:0 0 1.3rem;font-size:.95rem}
+.g-wrap th,.g-wrap td{border:1px solid #374151;padding:.5rem .6rem;text-align:left;vertical-align:top}
+.g-wrap th{background:#111827;color:#fff}
+.g-wrap blockquote{border-left:3px solid hsl(180 90% 65%);background:#0b1220;padding:.75rem 1rem;margin:0 0 1.2rem;color:#cbd5e1}
+.g-wrap .lead{font-size:1.08rem;color:#e5e7eb}
+.g-wrap .meta{color:#9ca3af;font-size:.88rem;margin-bottom:1.8rem}
+.g-wrap .cta{display:inline-block;margin:0 0 1.6rem;padding:.6rem 1rem;border-radius:8px;background:hsl(180 90% 40%);color:#001;text-decoration:none;font-weight:700}
+.g-wrap .related{margin-top:2.5rem;border-top:1px solid #1f2937;padding-top:1.2rem}
+.g-wrap .related h2{font-size:1.1rem;margin-top:0}
+@media(max-width:640px){.g-wrap h1{font-size:1.55rem}.g-wrap h2{font-size:1.18rem}.g-wrap table{display:block;overflow-x:auto}}
+</style>
+</head><body class="bg-black">
+<main>
+<nav><a href="/">ProfitCalc calculator</a><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<div class="g-wrap">
+<p class="meta"><a href="/">ProfitCalc</a> › <a href="/guides/">Guides</a> › Perpetual funding rates: the cost that never shows in a PnL calculator</p>
+<h1>Perpetual funding rates: the cost that never shows in a PnL calculator</h1>
+<a class="cta" href="/">Open the calculator →</a>
+<p class="lead">Perpetual futures have no expiry, so they need a mechanism to keep the contract price near the spot price. That mechanism is the funding rate: a payment exchanged between longs and shorts every few hours. It never appears in a simple PnL calculator, and on a position held for days it can outweigh the trading fee several times over.</p>
+
+<h2>How funding works</h2>
+<ul>
+<li>The venue publishes a funding rate, usually every 8 hours, sometimes every hour or 4 hours.</li>
+<li>If the rate is positive, longs pay shorts. If negative, shorts pay longs.</li>
+<li>The payment is calculated on the <strong>position notional</strong> at the funding timestamp, not on your margin.</li>
+<li>You pay or receive only if you hold the position when funding is applied. Closing five minutes before avoids it; opening five minutes before incurs it.</li>
+</ul>
+<pre><code>fundingPayment = positionNotional × fundingRate
+Example: $10,000 notional × 0.01% = $1.00 per 8-hour period
+Per day (3 periods) = $3.00 → $21.00 per week</code></pre>
+
+<h2>What that costs on a leveraged position</h2>
+<p>On $1,000 of margin at 10×, $10,000 of notional and a 0.01% rate, the daily funding is $3 — 0.3% of margin per day, about 2.1% per week. A trader holding for a month at that rate pays roughly 9% of margin in funding, before any trading fees.</p>
+<table>
+<thead><tr><th>Rate per 8h</th><th>Notional</th><th>Per day</th><th>Per week</th><th>Per week as % of $1,000 margin</th></tr></thead>
+<tbody>
+<tr><td>0.001%</td><td>$10,000</td><td>$0.30</td><td>$2.10</td><td>0.21%</td></tr>
+<tr><td>0.010%</td><td>$10,000</td><td>$3.00</td><td>$21.00</td><td>2.10%</td></tr>
+<tr><td>0.050%</td><td>$10,000</td><td>$15.00</td><td>$105.00</td><td>10.50%</td></tr>
+<tr><td>0.100%</td><td>$10,000</td><td>$30.00</td><td>$210.00</td><td>21.00%</td></tr>
+</tbody></table>
+<p>Rates above 0.05% per period are not rare during strong trends — they are the market telling you that one side is crowded. That is also when a position costs the most to hold.</p>
+
+<h2>Funding versus trading fees</h2>
+<table>
+<thead><tr><th>Cost</th><th>Charged on</th><th>When</th><th>Scales with holding time</th></tr></thead>
+<tbody>
+<tr><td>Trading fee</td><td>Notional, per side</td><td>On fill</td><td>No</td></tr>
+<tr><td>Funding</td><td>Notional</td><td>Every interval, if held</td><td>Yes</td></tr>
+<tr><td>Slippage</td><td>Notional</td><td>On fill</td><td>No</td></tr>
+</tbody></table>
+<p>For a round trip the trading fees are fixed at about 0.15% of notional. Funding is 0.03% per day at a 0.01% rate — after five days, funding already equals the trading fees. After three weeks it is five times larger. This is the single most under-modelled cost in leveraged trading.</p>
+
+<h2>When funding is income</h2>
+<p>Being on the receiving side is a real strategy — it is the basis of cash-and-carry trades, where you hold spot long and perpetual short, collect funding, and accept that the position is delta-neutral. The risks are not zero: liquidation on the short leg during a violent rally, and rates that flip. A funding harvest only works if both legs are funded and collateralised for the worst move, not the average one.</p>
+
+<h2>Estimating the funding cost of a planned trade</h2>
+<ol>
+<li>Read the current rate and the interval (8h = 3 payments a day).</li>
+<li>Assume the rate stays roughly constant, or model a rising rate if you are on the crowded side.</li>
+<li>Multiply: <code>notional × rate × periods per day × days held</code>.</li>
+<li>Add it to the trading fees and compare with the expected move. If the expected gross move is 2% and the holding cost is 1.5%, the trade needs to be right quickly, not eventually.</li>
+</ol>
+
+<h2>FAQ</h2>
+<h3>Is funding paid on entry and exit as well?</h3>
+<p>No, only at the funding timestamps. Opening and closing between timestamps incurs no funding, which is why short-term traders often time entries after a funding event.</p>
+<h3>Can funding make a losing position worse than liquidation?</h3>
+<p>Funding reduces the margin progressively, so it brings liquidation closer. It does not create a loss beyond the margin in isolated mode, but it can liquidate a position that price alone would have left alive.</p>
+<h3>Why do exchanges show different funding rates for the same asset?</h3>
+<p>Each venue computes funding from its own premium index, interest rate component and caps. Cross-venue rates can differ enough to matter for arbitrage.</p>
+<h3>Does this calculator include funding?</h3>
+<p>No. ProfitCalc models entry, exit and trading fees only. For a multi-day position, subtract the estimated funding from net PnL separately.</p>
+<p>Use the <a href="/">ProfitCalc calculator</a> for the trading part of the cost, then add funding on top for any position you intend to hold beyond a day.</p>
+
+<nav class="related" aria-label="Related calculation guides"><h2>Related guides</h2><ul><li><a href="/guides/roi-formula">ROI formula: what return on investment actually measures</a></li><li><a href="/guides/crypto-futures-profit-formula">Crypto futures profit formula, step by step</a></li><li><a href="/guides/leverage-roi-calculator">Leverage and ROI: why 10× does not mean 10× profit</a></li><li><a href="/guides/long-short-futures-pnl">Long versus short futures PnL</a></li></ul>
+<p><a href="/guides/">All calculation guides</a></p></nav>
+</div>
+</main>
+<footer><p><a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/about">About</a> <a href="/methodology">Methodology</a> <a href="/guides/">All guides</a></p></footer>
+</body></html>

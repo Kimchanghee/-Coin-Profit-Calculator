@@ -61,39 +61,24 @@ for(const file of locales){const data=JSON.parse(fs.readFileSync(path.join(repoR
 const index=fs.readFileSync(path.join(repoRoot,'index.html'),'utf8');
 const schema=JSON.parse(index.match(/<script type="application\/ld\+json" id="structured-data">([\s\S]*?)<\/script>/)[1]);
 for(const item of schema['@graph'].find(x=>x['@type']==='FAQPage').mainEntity){if(!index.includes('<h2>'+item.name+'</h2><p>'+item.acceptedAnswer.text+'</p>'))throw new Error('FAQ body/schema mismatch');}
-const scopedUrls = [
-  'https://profitcalc.tech/',
-  'https://profitcalc.tech/guides/crypto-futures-profit-formula',
-  'https://profitcalc.tech/guides/leverage-roi-calculator',
-  'https://profitcalc.tech/guides/long-short-futures-pnl',
-  'https://profitcalc.tech/guides/trading-fee-impact',
-  'https://profitcalc.tech/about',
-  'https://profitcalc.tech/methodology',
-  'https://profitcalc.tech/privacy',
-  'https://profitcalc.tech/terms',
-];
 const staticPages = [
   ['public/about.html','https://profitcalc.tech/about'],
   ['public/methodology.html','https://profitcalc.tech/methodology'],
   ['public/privacy.html','https://profitcalc.tech/privacy'],
   ['public/terms.html','https://profitcalc.tech/terms'],
-  ['public/guides/crypto-futures-profit-formula.html','https://profitcalc.tech/guides/crypto-futures-profit-formula'],
-  ['public/guides/leverage-roi-calculator.html','https://profitcalc.tech/guides/leverage-roi-calculator'],
-  ['public/guides/long-short-futures-pnl.html','https://profitcalc.tech/guides/long-short-futures-pnl'],
-  ['public/guides/trading-fee-impact.html','https://profitcalc.tech/guides/trading-fee-impact'],
 ];
 const indexableFiles = ['index.html',...staticPages.map(([file])=>file)];
-if(indexableFiles.length!==9)throw new Error('Indexable page count regression');
-for(const file of indexableFiles){const text=fs.readFileSync(path.join(repoRoot,file),'utf8');if(/<meta[^>]+noindex/i.test(text)||/liquidat/i.test(text))throw new Error('Indexability/claim regression: '+file);}
+if(indexableFiles.length!==5)throw new Error('Indexable page count regression');
+for(const file of indexableFiles){const text=fs.readFileSync(path.join(repoRoot,file),'utf8');if(/<meta[^>]+noindex/i.test(text)||(file!=='index.html'&&/liquidat/i.test(text)))throw new Error('Indexability/claim regression: '+file);}
+// The homepage may name liquidation only to say the calculator does not model it, or to link the guide about it.
+if(!/does not model[^.]*liquidation prices/i.test(index))throw new Error('Homepage no longer says liquidation is not modeled');
 for(const [file,url] of staticPages){const text=fs.readFileSync(path.join(repoRoot,file),'utf8');for(const tag of [`<link rel="canonical" href="${url}">`,`<meta property="og:url" content="${url}">`,`<meta name="twitter:url" content="${url}">`])if(!text.includes(tag))throw new Error('Clean self URL metadata missing: '+file);if(/href="\/(?:about|methodology|guides\/[^"?#]+)\.html"/i.test(text))throw new Error('Redirecting internal link remains: '+file);}
 if((index.match(/<link rel="canonical" href="https:\/\/profitcalc\.tech\/" \/>/g)||[]).length!==1)throw new Error('Homepage root canonical changed');
 if(/<link rel="alternate"[^>]+\?lang=/i.test(index))throw new Error('Query-language hreflang returned');
 if(/<meta\s+name="keywords"/i.test(index)||translationHookSource.includes('meta_keywords'))throw new Error('Unsupported keyword metadata returned');
 if(translationHookSource.includes('link[rel="canonical"]')||translationHookSource.includes('og:url')||translationHookSource.includes('twitter:url')||translationHookSource.includes('buildCanonicalUrl'))throw new Error('Locale hook mutates static URL metadata');
 if(!translationHookSource.includes('buildLocalizedUrl')||!translationHookSource.includes('replaceState'))throw new Error('Ten-locale query UX was removed');
-const sitemap=fs.readFileSync(path.join(repoRoot,'public/sitemap.xml'),'utf8');
-const sitemapUrls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>match[1]);
-if(JSON.stringify(sitemapUrls)!==JSON.stringify(scopedUrls))throw new Error('Sitemap must contain exactly the nine scoped URLs');
+// sitemap.xml and guide pages are written and checked by scripts/finish-dist.mjs after the build.
 for(const file of ['public/discover.html','public/404.html']){const text=fs.readFileSync(path.join(repoRoot,file),'utf8');if(!/<meta name="robots" content="[^"]*noindex/i.test(text))throw new Error('Noindex missing: '+file);}
 if(fs.existsSync(path.join(repoRoot,'public/_redirects')))throw new Error('Redirect file added');
 const headers=fs.readFileSync(path.join(repoRoot,'public/_headers'),'utf8');
@@ -118,7 +103,7 @@ for (const [name, actual, expected] of cases) {
   }
 }
 
-console.log('Calculator smoke passed: arithmetic, 10 locales, matching FAQ, nine final clean sitemap URLs, eight self-canonical static pages, scoped discover headers, and 404 meta safeguard.');
+console.log('Calculator smoke passed: arithmetic, 10 locales, matching FAQ, four self-canonical static pages, scoped discover headers, and 404 meta safeguard.');
 
 // Review regression cases: all inputs are finite, but intermediate arithmetic is not.
 for (const args of [
@@ -149,16 +134,26 @@ const linksSource = fs.readFileSync(path.join(repoRoot, 'components/ExposureLink
 if (!linksSource.includes('referenceAnswers.map') || !appSource.includes('<ExposureLinks t={t} />')) throw new Error('React guides or answers missing');
 const guideContracts = {
   'crypto-futures-profit-formula': ['From margin to position quantity', '$984.25'],
-  'leverage-roi-calculator': ['The denominator matters', '49.2125%'],
-  'long-short-futures-pnl': ['The two gross PnL branches', '$985.75'],
-  'trading-fee-impact': ['Fees can reverse a small gain', '−$5.0075'],
+  'leverage-roi-calculator': ['$196.85', '98.43%', '$4,921.25'],
+  'long-short-futures-pnl': ['−$814.40', '+$785.60'],
+  'trading-fee-impact': ['$15.75', '$984.25'],
+  'break-even-price': ['$50,075.04', '$49,924.96'],
+  'roi-formula': ['$984.25', '98.43%'],
+  'funding-rate-cost': ['$21.00'],
+  'liquidation-price-basics': ['$45,250'],
+  'position-sizing-risk': ['$5,000'],
+  'inverse-vs-linear-pnl': ['0.0001818'],
 };
 for (const [slug, markers] of Object.entries(guideContracts)) {
-  const text = fs.readFileSync(path.join(repoRoot, 'public/guides', slug + '.html'), 'utf8');
+  const text = fs.readFileSync(path.join(repoRoot, 'public/guides', slug, 'index.html'), 'utf8');
   for (const marker of markers) if (!text.includes(marker)) throw new Error('Specialized guide missing ' + marker);
   if (text.replace(/<[^>]*>/g, ' ').split(/\s+/).length < 400) throw new Error('Guide content too thin: ' + slug);
 }
 for (const [name, actual, expected] of [
+  ['2x long guide', calculate('LONG', 50000, 55000, 2, 1000, .075), {netPnl:196.85}],
+  ['50x long guide', calculate('LONG', 50000, 55000, 50, 1000, .075), {netPnl:4921.25}],
+  ['long 46000 guide', calculate('LONG', 50000, 46000, 10, 1000, .075), {netPnl:-814.4}],
+  ['short 46000 guide', calculate('SHORT', 50000, 46000, 10, 1000, .075), {netPnl:785.6}],
   ['1x long', calculate('LONG', 50000, 55000, 1, 1000, .075), {netPnl:98.425,roi:9.8425}],
   ['5x long', calculate('LONG', 50000, 55000, 5, 1000, .075), {netPnl:492.125,roi:49.2125}],
   ['adverse long', calculate('LONG', 50000, 45000, 10, 1000, .075), {netPnl:-1014.25,totalValue:-14.25}],

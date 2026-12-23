@@ -3,10 +3,10 @@ import type { TranslationKey } from '../types';
 import referenceAnswers from '../data/calculator-reference.json';
 
 const guides: { href: string; label: TranslationKey }[] = [
-  { href: '/guides/crypto-futures-profit-formula.html', label: 'guide_formula' },
-  { href: '/guides/leverage-roi-calculator.html', label: 'guide_roi' },
-  { href: '/guides/long-short-futures-pnl.html', label: 'guide_direction' },
-  { href: '/guides/trading-fee-impact.html', label: 'guide_fees' },
+  { href: '/guides/crypto-futures-profit-formula/', label: 'guide_formula' },
+  { href: '/guides/leverage-roi-calculator/', label: 'guide_roi' },
+  { href: '/guides/long-short-futures-pnl/', label: 'guide_direction' },
+  { href: '/guides/trading-fee-impact/', label: 'guide_fees' },
 ];
 
 const ExposureLinks: React.FC<{ t: (key: TranslationKey) => string }> = ({ t }) => (

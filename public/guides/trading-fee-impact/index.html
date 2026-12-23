@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Trading fees and referral payback: the number that erases small wins | ProfitCalc</title>
+<meta name="description" content="Maker/taker fees are charged on notional, not margin. See how 0.075% per side behaves on a 2% move at 10×, and how referral payback changes net PnL."/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<meta name="google-adsense-account" content="ca-pub-4490818204529253"/>
+<link rel="canonical" href="https://profitcalc.tech/guides/trading-fee-impact/"/>
+<meta property="og:type" content="article"/><meta property="og:title" content="Trading fees and referral payback: the number that erases small wins"/>
+<meta property="og:description" content="Maker/taker fees are charged on notional, not margin. See how 0.075% per side behaves on a 2% move at 10×, and how referral payback changes net PnL."/><meta property="og:url" content="https://profitcalc.tech/guides/trading-fee-impact/"/>
+<meta property="og:site_name" content="ProfitCalc"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Trading fees and referral payback: the number that erases small wins", "description": "Maker/taker fees are charged on notional, not margin. See how 0.075% per side behaves on a 2% move at 10×, and how referral payback changes net PnL.", "inLanguage": "en", "author": {"@type": "Organization", "name": "ProfitCalc"}, "publisher": {"@type": "Organization", "name": "ProfitCalc"}, "datePublished": "2026-12-09", "dateModified": "2026-12-09", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://profitcalc.tech/guides/trading-fee-impact/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ProfitCalc", "item": "https://profitcalc.tech/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://profitcalc.tech/guides/"}, {"@type": "ListItem", "position": 3, "name": "Trading fees and referral payback: the number that erases small wins", "item": "https://profitcalc.tech/guides/trading-fee-impact/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4490818204529253" crossorigin="anonymous"></script>
+<style id="guide-20261209">
+.g-wrap{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 4rem;color:#d1d5db;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.75;font-size:1.02rem}
+.g-wrap h1{font-size:2rem;line-height:1.25;color:#fff;margin:0 0 .75rem}
+.g-wrap h2{font-size:1.35rem;color:hsl(180 90% 65%);margin:2.2rem 0 .75rem;line-height:1.35}
+.g-wrap h3{font-size:1.08rem;color:#f3f4f6;margin:1.5rem 0 .5rem}
+.g-wrap p{margin:0 0 1rem}
+.g-wrap ul,.g-wrap ol{margin:0 0 1rem 1.3rem;padding:0}
+.g-wrap li{margin-bottom:.4rem}
+.g-wrap a{color:#5eead4}
+.g-wrap code{background:#111827;border:1px solid #1f2937;border-radius:4px;padding:.1rem .35rem;font-size:.92em;color:#a5f3fc}
+.g-wrap pre{background:#0b1220;border:1px solid #1f2937;border-radius:8px;padding:1rem;overflow-x:auto;margin:0 0 1.2rem}
+.g-wrap pre code{background:none;border:0;padding:0;color:#cbd5e1;font-size:.9rem}
+.g-wrap table{width:100%;border-collapse:collapse;margin:0 0 1.3rem;font-size:.95rem}
+.g-wrap th,.g-wrap td{border:1px solid #374151;padding:.5rem .6rem;text-align:left;vertical-align:top}
+.g-wrap th{background:#111827;color:#fff}
+.g-wrap blockquote{border-left:3px solid hsl(180 90% 65%);background:#0b1220;padding:.75rem 1rem;margin:0 0 1.2rem;color:#cbd5e1}
+.g-wrap .lead{font-size:1.08rem;color:#e5e7eb}
+.g-wrap .meta{color:#9ca3af;font-size:.88rem;margin-bottom:1.8rem}
+.g-wrap .cta{display:inline-block;margin:0 0 1.6rem;padding:.6rem 1rem;border-radius:8px;background:hsl(180 90% 40%);color:#001;text-decoration:none;font-weight:700}
+.g-wrap .related{margin-top:2.5rem;border-top:1px solid #1f2937;padding-top:1.2rem}
+.g-wrap .related h2{font-size:1.1rem;margin-top:0}
+@media(max-width:640px){.g-wrap h1{font-size:1.55rem}.g-wrap h2{font-size:1.18rem}.g-wrap table{display:block;overflow-x:auto}}
+</style>
+</head><body class="bg-black">
+<main>
+<nav><a href="/">ProfitCalc calculator</a><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<div class="g-wrap">
+<p class="meta"><a href="/">ProfitCalc</a> › <a href="/guides/">Guides</a> › Trading fees and referral payback: the number that erases small wins</p>
+<h1>Trading fees and referral payback: the number that erases small wins</h1>
+<a class="cta" href="/">Open the calculator →</a>
+<p class="lead">Fees are the only number in a trade that is certain. Price direction is a forecast; the fee rate is a fact. This guide works out what a 0.075% per-side fee does to a small win, a flat trade and a repeat trader, and how referral payback changes the arithmetic — including the limits of treating a rebate as income.</p>
+
+<h2>Fees are charged on notional, twice</h2>
+<pre><code>entryFee = positionValue × f
+exitFee  = closingValue  × f
+totalFee = entryFee + exitFee</code></pre>
+<p>With <em>f</em> = 0.00075 and a $10,000 position, entry costs $7.50. If the position closes at $11,000 the exit costs $8.25, for $15.75 total. On a $1,000 margin that is 1.58% per round trip.</p>
+<p>This is also why fee drag grows with leverage: the dollars scale with notional while the denominator (your capital) does not.</p>
+
+<table>
+<thead><tr><th>Leverage</th><th>Notional</th><th>Round-trip fee</th><th>Fee as % of $1,000 margin</th></tr></thead>
+<tbody>
+<tr><td>1×</td><td>$1,000</td><td>$1.50</td><td>0.15%</td></tr>
+<tr><td>5×</td><td>$5,000</td><td>$7.50</td><td>0.75%</td></tr>
+<tr><td>10×</td><td>$10,000</td><td>$15.00</td><td>1.50%</td></tr>
+<tr><td>25×</td><td>$25,000</td><td>$37.50</td><td>3.75%</td></tr>
+<tr><td>50×</td><td>$50,000</td><td>$75.00</td><td>7.50%</td></tr>
+</tbody></table>
+
+<h2>When fees decide the trade</h2>
+<p>Take a trade that aims for a 2% price move at 10× leverage: gross profit is 20% of margin, or $200 on $1,000. Round-trip fees are $15.00, so net is $185.00 — fees take 7.5% of the gross profit. Now aim for a 0.3% move instead: gross is $30, fees $15, and fees take half the profit. At a 0.1% move the trade cannot win at all: gross $10 against $15 of fees.</p>
+<table>
+<thead><tr><th>Target move (10×)</th><th>Gross PnL</th><th>Fees</th><th>Net PnL</th><th>Fee share of gross</th></tr></thead>
+<tbody>
+<tr><td>0.10%</td><td>$10.00</td><td>$15.00</td><td>−$5.00</td><td>150%</td></tr>
+<tr><td>0.30%</td><td>$30.00</td><td>$15.00</td><td>$15.00</td><td>50%</td></tr>
+<tr><td>1.00%</td><td>$100.00</td><td>$15.00</td><td>$85.00</td><td>15%</td></tr>
+<tr><td>2.00%</td><td>$200.00</td><td>$15.00</td><td>$185.00</td><td>7.5%</td></tr>
+<tr><td>10.00%</td><td>$1,000.00</td><td>$15.75</td><td>$984.25</td><td>1.6%</td></tr>
+</tbody></table>
+<p>The conclusion is not "avoid fees" but "know the minimum move that pays for them". At 10× and 0.075% per side, that minimum is about 0.15% of price.</p>
+
+<h2>Maker versus taker</h2>
+<p>Most venues charge less when you add liquidity (limit order that rests) and more when you remove it (market order). Typical published rates sit around 0.02% maker and 0.05–0.075% taker on large venues, with discounts for volume. Using limit orders drops the round trip from 0.15% to about 0.04% — but the trade-off is fill risk: an unfilled limit order has no position, so the entry you wanted may never happen.</p>
+
+<h2>Referral payback: what a rebate does and does not change</h2>
+<p>ProfitCalc's optional payback field subtracts a percentage of gross fees from total fees:</p>
+<pre><code>paybackAmount = grossFees × (paybackPercent / 100)
+totalFees     = grossFees − paybackAmount
+netPnl        = grossPnl − totalFees</code></pre>
+<p>On the $15.75 round trip with 20% payback, the rebate is $3.15 and net PnL rises from $984.25 to $987.40. It is a real reduction in cost, and it is still not income: it only returns part of what you already paid, and only if the referral program pays out as advertised. A 20% rebate on a losing trade reduces the loss by 20% of the fee, not 20% of the loss.</p>
+<ul>
+<li>Payback cannot turn a negative gross PnL positive unless the fees alone exceeded the loss.</li>
+<li>Rebates are typically paid in arrears, on a schedule, and can be changed by the venue.</li>
+<li>Chasing volume to earn rebates is a net loss whenever the extra trades are marginally unprofitable.</li>
+</ul>
+
+<h2>A repeat-trader view</h2>
+<p>Ten round trips a day at $15 each is $150 a day, $1,050 a week, on the same $1,000 of margin. The account must earn that much just to stand still. This is why high-frequency discretionary trading on high leverage rarely survives: the fee bill, not the market, sets the baseline.</p>
+
+<h2>FAQ</h2>
+<h3>Are fees charged if the position is liquidated?</h3>
+<p>Yes — the closing trade is a taker order and is charged as such, and in a liquidation that cost is taken from the remaining margin before it is returned.</p>
+<h3>Do fees apply to the whole notional or just the profit?</h3>
+<p>On the notional, on both entry and exit, regardless of profit or loss.</p>
+<h3>Is a fee of 0.075% high?</h3>
+<p>For crypto perpetual futures it is a normal taker rate. What matters is the ratio to your target move: 0.075% per side is 0.15% round trip, so any strategy targeting less than about 0.5% of price is fighting a fixed headwind.</p>
+<h3>Does payback reduce taxable profit?</h3>
+<p>That depends on jurisdiction and how the rebate is classified. This calculator does not model tax.</p>
+<p>Enter your own fee rate and payback percentage in the <a href="/">ProfitCalc calculator</a> to see the net result, and read <a href="/guides/leverage-roi-calculator">leverage and ROI</a> for how the same fee feels at different leverage levels.</p>
+
+<nav class="related" aria-label="Related calculation guides"><h2>Related guides</h2><ul><li><a href="/guides/roi-formula">ROI formula: what return on investment actually measures</a></li><li><a href="/guides/crypto-futures-profit-formula">Crypto futures profit formula, step by step</a></li><li><a href="/guides/leverage-roi-calculator">Leverage and ROI: why 10× does not mean 10× profit</a></li><li><a href="/guides/long-short-futures-pnl">Long versus short futures PnL</a></li></ul>
+<p><a href="/guides/">All calculation guides</a></p></nav>
+</div>
+</main>
+<footer><p><a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/about">About</a> <a href="/methodology">Methodology</a> <a href="/guides/">All guides</a></p></footer>
+</body></html>

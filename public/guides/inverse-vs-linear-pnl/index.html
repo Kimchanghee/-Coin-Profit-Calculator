@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Inverse versus linear contracts: two different PnL curves | ProfitCalc</title>
+<meta name="description" content="On inverse contracts PnL is quoted in the base coin and the maths inverts. A worked comparison with the same exposure on both contract types."/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<meta name="google-adsense-account" content="ca-pub-4490818204529253"/>
+<link rel="canonical" href="https://profitcalc.tech/guides/inverse-vs-linear-pnl/"/>
+<meta property="og:type" content="article"/><meta property="og:title" content="Inverse versus linear contracts: two different PnL curves"/>
+<meta property="og:description" content="On inverse contracts PnL is quoted in the base coin and the maths inverts. A worked comparison with the same exposure on both contract types."/><meta property="og:url" content="https://profitcalc.tech/guides/inverse-vs-linear-pnl/"/>
+<meta property="og:site_name" content="ProfitCalc"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Inverse versus linear contracts: two different PnL curves", "description": "On inverse contracts PnL is quoted in the base coin and the maths inverts. A worked comparison with the same exposure on both contract types.", "inLanguage": "en", "author": {"@type": "Organization", "name": "ProfitCalc"}, "publisher": {"@type": "Organization", "name": "ProfitCalc"}, "datePublished": "2026-12-09", "dateModified": "2026-12-09", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://profitcalc.tech/guides/inverse-vs-linear-pnl/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ProfitCalc", "item": "https://profitcalc.tech/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://profitcalc.tech/guides/"}, {"@type": "ListItem", "position": 3, "name": "Inverse versus linear contracts: two different PnL curves", "item": "https://profitcalc.tech/guides/inverse-vs-linear-pnl/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4490818204529253" crossorigin="anonymous"></script>
+<style id="guide-20261209">
+.g-wrap{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 4rem;color:#d1d5db;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.75;font-size:1.02rem}
+.g-wrap h1{font-size:2rem;line-height:1.25;color:#fff;margin:0 0 .75rem}
+.g-wrap h2{font-size:1.35rem;color:hsl(180 90% 65%);margin:2.2rem 0 .75rem;line-height:1.35}
+.g-wrap h3{font-size:1.08rem;color:#f3f4f6;margin:1.5rem 0 .5rem}
+.g-wrap p{margin:0 0 1rem}
+.g-wrap ul,.g-wrap ol{margin:0 0 1rem 1.3rem;padding:0}
+.g-wrap li{margin-bottom:.4rem}
+.g-wrap a{color:#5eead4}
+.g-wrap code{background:#111827;border:1px solid #1f2937;border-radius:4px;padding:.1rem .35rem;font-size:.92em;color:#a5f3fc}
+.g-wrap pre{background:#0b1220;border:1px solid #1f2937;border-radius:8px;padding:1rem;overflow-x:auto;margin:0 0 1.2rem}
+.g-wrap pre code{background:none;border:0;padding:0;color:#cbd5e1;font-size:.9rem}
+.g-wrap table{width:100%;border-collapse:collapse;margin:0 0 1.3rem;font-size:.95rem}
+.g-wrap th,.g-wrap td{border:1px solid #374151;padding:.5rem .6rem;text-align:left;vertical-align:top}
+.g-wrap th{background:#111827;color:#fff}
+.g-wrap blockquote{border-left:3px solid hsl(180 90% 65%);background:#0b1220;padding:.75rem 1rem;margin:0 0 1.2rem;color:#cbd5e1}
+.g-wrap .lead{font-size:1.08rem;color:#e5e7eb}
+.g-wrap .meta{color:#9ca3af;font-size:.88rem;margin-bottom:1.8rem}
+.g-wrap .cta{display:inline-block;margin:0 0 1.6rem;padding:.6rem 1rem;border-radius:8px;background:hsl(180 90% 40%);color:#001;text-decoration:none;font-weight:700}
+.g-wrap .related{margin-top:2.5rem;border-top:1px solid #1f2937;padding-top:1.2rem}
+.g-wrap .related h2{font-size:1.1rem;margin-top:0}
+@media(max-width:640px){.g-wrap h1{font-size:1.55rem}.g-wrap h2{font-size:1.18rem}.g-wrap table{display:block;overflow-x:auto}}
+</style>
+</head><body class="bg-black">
+<main>
+<nav><a href="/">ProfitCalc calculator</a><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<div class="g-wrap">
+<p class="meta"><a href="/">ProfitCalc</a> › <a href="/guides/">Guides</a> › Inverse versus linear contracts: two different PnL curves</p>
+<h1>Inverse versus linear contracts: two different PnL curves</h1>
+<a class="cta" href="/">Open the calculator →</a>
+<p class="lead">Inverse (coin-margined) and linear (stablecoin-margined) contracts look similar on a chart and behave differently in the account. On an inverse contract the position is denominated in contracts of a fixed USD value, PnL is settled in the base coin, and the arithmetic turns inside out. Knowing which one you are trading explains most "the exchange's number is wrong" reports.</p>
+
+<h2>The two structures</h2>
+<table>
+<thead><tr><th></th><th>Linear (USDT-margined)</th><th>Inverse (coin-margined)</th></tr></thead>
+<tbody>
+<tr><td>Contract unit</td><td>Quantity of the coin</td><td>Fixed USD value per contract (e.g. $100)</td></tr>
+<tr><td>Margin</td><td>Stablecoin</td><td>Base coin (BTC, ETH…)</td></tr>
+<tr><td>PnL currency</td><td>Stablecoin</td><td>Base coin</td></tr>
+<tr><td>PnL formula</td><td>Q × (exit − entry)</td><td>Contracts × (1/entry − 1/exit) for longs</td></tr>
+<tr><td>Exposure as price rises (long)</td><td>Linear in price</td><td>Decreasing in coin terms</td></tr>
+</tbody></table>
+
+<h2>Worked comparison</h2>
+<p>Take a long from $50,000 to $55,000, exposure of $10,000 at entry.</p>
+<p><strong>Linear:</strong> quantity = 10,000 / 50,000 = 0.2 BTC. PnL = 0.2 × 5,000 = $1,000 (10% of notional, 20% of price move times leverage considerations aside).</p>
+<p><strong>Inverse:</strong> 100 contracts of $100 each. PnL in BTC = 100 × (1/50,000 − 1/55,000) = 100 × (0.00002 − 0.00001818) = 100 × 0.0000018 = 0.0001818 BTC. At the exit price that is 0.0001818 × 55,000 ≈ $10.00 per $100 contract, i.e. $1,000 total — the same dollar amount, but earned in coin and converted at the exit price.</p>
+<p>The two agree on the dollar PnL here because the exposure was set to match. They diverge when you compare them as a percentage of margin, because the inverse margin is itself priced in the coin being traded.</p>
+
+<h2>Where inverse contracts behave differently</h2>
+<ul>
+<li><strong>Your margin moves with the trade.</strong> A BTC-margined long loses dollar value when BTC falls even before the position's PnL is counted. The collateral and the risk are the same asset.</li>
+<li><strong>PnL is non-linear in price.</strong> Equal dollar moves at higher prices produce smaller coin gains, so an inverse long's payoff curve flattens as price rises and steepens as it falls.</li>
+<li><strong>Shorting becomes the natural direction.</strong> On inverse contracts a short profits in coin while the coin's dollar value falls — the two partly offset, which is why miners historically used them to hedge.</li>
+<li><strong>Fees are charged differently.</strong> Typically a percentage of the contract's USD value, settled in coin.</li>
+</ul>
+
+<h2>Which should you use?</h2>
+<ol>
+<li><strong>You hold the base asset already</strong> and do not want to sell it: inverse contracts let you post it as margin instead of converting to stablecoin.</li>
+<li><strong>You think in dollars and want simple arithmetic:</strong> linear contracts, where notional, PnL and margin are all in the same unit.</li>
+<li><strong>You want a hedge against the asset you mine or hold:</strong> an inverse short keeps the hedge and the collateral in the same currency.</li>
+<li><strong>You want predictable liquidation maths:</strong> linear, because the margin does not move with the asset being traded.</li>
+</ol>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Comparing ROI across the two.</strong> A 20% return on coin-margined margin is not the same as 20% on stablecoin margin; the denominator moved.</li>
+<li><strong>Ignoring the coin's own move.</strong> An inverse long in a falling market can lose on the position and on the collateral simultaneously.</li>
+<li><strong>Assuming the calculator's linear model applies.</strong> ProfitCalc is explicitly a linear USD-margined model; feeding it inverse positions gives the right dollar PnL only when the exposure is defined the same way.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>Is inverse the same as "coin-margined"?</h3>
+<p>Yes. Inverse, coin-margined and "USD contracts" are the same structure: contracts of fixed USD value, settled in the base coin.</p>
+<h3>Why is inverse PnL computed with reciprocal prices?</h3>
+<p>Because each contract represents a fixed dollar amount, so the number of coins it represents changes with price. The reciprocal is that change expressed directly.</p>
+<h3>Which has lower fees?</h3>
+<p>Usually similar headline rates, but the settlement currency differs, so the effective cost in your accounting currency depends on price at the time. Compare in one currency.</p>
+<h3>Does ProfitCalc support inverse contracts?</h3>
+<p>No — it models linear, USD-denominated positions with fixed quantity. The formulas here let you convert an inverse result into the same dollar terms for comparison.</p>
+<p>For a linear position, enter margin, leverage and prices in the <a href="/">ProfitCalc calculator</a>; for an inverse position, convert the coin PnL at the exit price before comparing it with a linear alternative.</p>
+
+<nav class="related" aria-label="Related calculation guides"><h2>Related guides</h2><ul><li><a href="/guides/roi-formula">ROI formula: what return on investment actually measures</a></li><li><a href="/guides/crypto-futures-profit-formula">Crypto futures profit formula, step by step</a></li><li><a href="/guides/leverage-roi-calculator">Leverage and ROI: why 10× does not mean 10× profit</a></li><li><a href="/guides/long-short-futures-pnl">Long versus short futures PnL</a></li></ul>
+<p><a href="/guides/">All calculation guides</a></p></nav>
+</div>
+</main>
+<footer><p><a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/about">About</a> <a href="/methodology">Methodology</a> <a href="/guides/">All guides</a></p></footer>
+</body></html>

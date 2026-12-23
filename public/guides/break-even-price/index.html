@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Break-even price after fees (long and short) | ProfitCalc</title>
+<meta name="description" content="The exact entry and exit prices where net PnL is zero once both fee sides are counted, with formulas and a table at several leverage levels."/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<meta name="google-adsense-account" content="ca-pub-4490818204529253"/>
+<link rel="canonical" href="https://profitcalc.tech/guides/break-even-price/"/>
+<meta property="og:type" content="article"/><meta property="og:title" content="Break-even price after fees (long and short)"/>
+<meta property="og:description" content="The exact entry and exit prices where net PnL is zero once both fee sides are counted, with formulas and a table at several leverage levels."/><meta property="og:url" content="https://profitcalc.tech/guides/break-even-price/"/>
+<meta property="og:site_name" content="ProfitCalc"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Break-even price after fees (long and short)", "description": "The exact entry and exit prices where net PnL is zero once both fee sides are counted, with formulas and a table at several leverage levels.", "inLanguage": "en", "author": {"@type": "Organization", "name": "ProfitCalc"}, "publisher": {"@type": "Organization", "name": "ProfitCalc"}, "datePublished": "2026-12-09", "dateModified": "2026-12-09", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://profitcalc.tech/guides/break-even-price/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ProfitCalc", "item": "https://profitcalc.tech/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://profitcalc.tech/guides/"}, {"@type": "ListItem", "position": 3, "name": "Break-even price after fees (long and short)", "item": "https://profitcalc.tech/guides/break-even-price/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4490818204529253" crossorigin="anonymous"></script>
+<style id="guide-20261209">
+.g-wrap{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 4rem;color:#d1d5db;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.75;font-size:1.02rem}
+.g-wrap h1{font-size:2rem;line-height:1.25;color:#fff;margin:0 0 .75rem}
+.g-wrap h2{font-size:1.35rem;color:hsl(180 90% 65%);margin:2.2rem 0 .75rem;line-height:1.35}
+.g-wrap h3{font-size:1.08rem;color:#f3f4f6;margin:1.5rem 0 .5rem}
+.g-wrap p{margin:0 0 1rem}
+.g-wrap ul,.g-wrap ol{margin:0 0 1rem 1.3rem;padding:0}
+.g-wrap li{margin-bottom:.4rem}
+.g-wrap a{color:#5eead4}
+.g-wrap code{background:#111827;border:1px solid #1f2937;border-radius:4px;padding:.1rem .35rem;font-size:.92em;color:#a5f3fc}
+.g-wrap pre{background:#0b1220;border:1px solid #1f2937;border-radius:8px;padding:1rem;overflow-x:auto;margin:0 0 1.2rem}
+.g-wrap pre code{background:none;border:0;padding:0;color:#cbd5e1;font-size:.9rem}
+.g-wrap table{width:100%;border-collapse:collapse;margin:0 0 1.3rem;font-size:.95rem}
+.g-wrap th,.g-wrap td{border:1px solid #374151;padding:.5rem .6rem;text-align:left;vertical-align:top}
+.g-wrap th{background:#111827;color:#fff}
+.g-wrap blockquote{border-left:3px solid hsl(180 90% 65%);background:#0b1220;padding:.75rem 1rem;margin:0 0 1.2rem;color:#cbd5e1}
+.g-wrap .lead{font-size:1.08rem;color:#e5e7eb}
+.g-wrap .meta{color:#9ca3af;font-size:.88rem;margin-bottom:1.8rem}
+.g-wrap .cta{display:inline-block;margin:0 0 1.6rem;padding:.6rem 1rem;border-radius:8px;background:hsl(180 90% 40%);color:#001;text-decoration:none;font-weight:700}
+.g-wrap .related{margin-top:2.5rem;border-top:1px solid #1f2937;padding-top:1.2rem}
+.g-wrap .related h2{font-size:1.1rem;margin-top:0}
+@media(max-width:640px){.g-wrap h1{font-size:1.55rem}.g-wrap h2{font-size:1.18rem}.g-wrap table{display:block;overflow-x:auto}}
+</style>
+</head><body class="bg-black">
+<main>
+<nav><a href="/">ProfitCalc calculator</a><a href="/about">About</a><a href="/methodology">Methodology</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<div class="g-wrap">
+<p class="meta"><a href="/">ProfitCalc</a> › <a href="/guides/">Guides</a> › Break-even price after fees (long and short)</p>
+<h1>Break-even price after fees (long and short)</h1>
+<a class="cta" href="/">Open the calculator →</a>
+<p class="lead">Before a trade is worth taking, it has to clear the cost of taking it. The break-even price is the exit price at which net PnL is exactly zero after both fee sides are counted. It sits slightly above the entry for a long and slightly below it for a short, and it moves closer to the entry as leverage rises.</p>
+
+<h2>Formulas</h2>
+<pre><code>Long:   break-even exit = entry × (1 + f) / (1 − f)
+Short:  break-even exit = entry × (1 − f) / (1 + f)
+
+f = fee per side as a decimal (0.075% → 0.00075)</code></pre>
+<p>The derivation for a long: at the break-even exit price the gross gain must equal both fees, so <code>Q × (T − E) = Q × E × f + Q × T × f</code>. Dividing by Q and rearranging gives the formula above. The short is the same equation with the sign of the price difference flipped.</p>
+
+<h2>Worked example: $50,000 entry, 0.075% per side</h2>
+<table>
+<thead><tr><th>Direction</th><th>Break-even exit</th><th>Distance from entry</th><th>As % of price</th></tr></thead>
+<tbody>
+<tr><td>Long</td><td>$50,075.04</td><td>+$75.04</td><td>+0.1501%</td></tr>
+<tr><td>Short</td><td>$49,924.96</td><td>−$75.04</td><td>−0.1501%</td></tr>
+</tbody></table>
+<p>That 0.15% is simply twice the fee rate, corrected for the fact that the exit fee is charged on the exit notional rather than the entry one. For rates below 0.5% the correction is tiny and <code>2f</code> is a good mental shortcut.</p>
+
+<h2>Why leverage changes the feeling, not the price</h2>
+<p>The break-even <em>price</em> does not depend on leverage: a $10,000 position and a $50,000 position with the same fee rate have the same break-even price, because quantity cancels out. What changes is the meaning of that move:</p>
+<table>
+<thead><tr><th>Leverage</th><th>Margin on $10,000 notional</th><th>Break-even move</th><th>Cost as % of margin</th></tr></thead>
+<tbody>
+<tr><td>1×</td><td>$10,000</td><td>0.15%</td><td>0.15%</td></tr>
+<tr><td>5×</td><td>$2,000</td><td>0.15%</td><td>0.75%</td></tr>
+<tr><td>10×</td><td>$1,000</td><td>0.15%</td><td>1.50%</td></tr>
+<tr><td>50×</td><td>$200</td><td>0.15%</td><td>7.50%</td></tr>
+</tbody></table>
+<p>At 50× the position has to move 0.15% before it makes a cent, and that is 7.5% of the capital committed. The price distance is constant; the capital impact is not.</p>
+
+<h2>Break-even with an asymmetric fee schedule</h2>
+<p>If entry and exit fees differ (maker entry, taker exit), replace the two occurrences of <code>f</code> with the respective rates:</p>
+<pre><code>Long break-even:  T = E × (1 + f_entry) / (1 − f_exit)
+Example: E = 50,000, f_entry = 0.02% (maker), f_exit = 0.075% (taker)
+T = 50,000 × 1.0002 / 0.99925 = 50,047.54  →  +0.095%</code></pre>
+<p>Entering with a resting limit order nearly halves the break-even distance, which is why patient entries matter more on high-leverage trades than on spot purchases.</p>
+
+<h2>Break-even is not the only threshold</h2>
+<p>Clearing zero is the minimum, not the goal. A strategy should also account for:</p>
+<ul>
+<li><strong>Funding.</strong> On a position held for days, funding payments can exceed the trading fee many times over. See <a href="/guides/funding-rate-cost">funding rate cost</a>.</li>
+<li><strong>Slippage.</strong> The fill is not always the price you planned, and the difference is another cost in the same units.</li>
+<li><strong>Opportunity cost.</strong> Capital tied up in a marginal trade cannot be used elsewhere.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>Is break-even the same as the entry price?</h3>
+<p>No, except when fees are zero. It is the entry price shifted by roughly twice the fee rate in the direction of the trade.</p>
+<h3>Why is the short's break-even below the entry?</h3>
+<p>A short profits when price falls, so it needs a small downward move to cover the fees on both sides.</p>
+<h3>Does a larger position change the break-even price?</h3>
+<p>Not when the fee is a percentage of notional — quantity cancels out. Fixed per-order commissions do change it, because those do not scale with size.</p>
+<h3>How do I use this with the calculator?</h3>
+<p>Enter the break-even price as the target. Net PnL should read approximately zero; small differences come from rounding the displayed price.</p>
+<p>Test your own entry price and fee rate in the <a href="/">ProfitCalc calculator</a>, using the break-even figure as the target price to confirm the net lands at zero.</p>
+
+<nav class="related" aria-label="Related calculation guides"><h2>Related guides</h2><ul><li><a href="/guides/roi-formula">ROI formula: what return on investment actually measures</a></li><li><a href="/guides/crypto-futures-profit-formula">Crypto futures profit formula, step by step</a></li><li><a href="/guides/leverage-roi-calculator">Leverage and ROI: why 10× does not mean 10× profit</a></li><li><a href="/guides/long-short-futures-pnl">Long versus short futures PnL</a></li></ul>
+<p><a href="/guides/">All calculation guides</a></p></nav>
+</div>
+</main>
+<footer><p><a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/about">About</a> <a href="/methodology">Methodology</a> <a href="/guides/">All guides</a></p></footer>
+</body></html>

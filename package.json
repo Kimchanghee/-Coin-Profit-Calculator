@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run build",
     "smoke:calculator": "node ./scripts/smoke-calculator.mjs",
-    "build": "vite build",
+    "build": "vite build && node ./scripts/finish-dist.mjs",
     "build:cloudflare": "node ./scripts/build-cloudflare.mjs",
     "preview": "vite preview"
   },
