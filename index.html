@@ -9,12 +9,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="IHCC403YBNOlI2q9-0aeWW0l8M0Hj8JiaywWKoU9h-E" />
 
-    <title>Profit Calculator for Crypto Futures: PnL, Fees and ROI</title>
+    <title>Profit Calculator: Free Crypto Futures PnL, Fees and ROI</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta
       name="description"
-      content="Free profit calculator for long and short crypto futures. Enter margin, leverage, entry and exit price to see net PnL, ROI, trading fees and final equity."
+      content="Free profit calculator for crypto futures. Enter entry, exit, margin and leverage to see net PnL, ROI and trading fees instantly, long or short. No sign-up."
     />
     <meta name="author" content="ProfitCalc" />
 
@@ -24,10 +24,10 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://profitcalc.tech/" />
-    <meta property="og:title" content="Profit Calculator for Crypto Futures: PnL, Fees and ROI" />
+    <meta property="og:title" content="Profit Calculator: Free Crypto Futures PnL, Fees and ROI" />
     <meta
       property="og:description"
-      content="Free profit calculator for long and short crypto futures. Enter margin, leverage, entry and exit price to see net PnL, ROI, trading fees and final equity."
+      content="Free profit calculator for crypto futures. Enter entry, exit, margin and leverage to see net PnL, ROI and trading fees instantly, long or short. No sign-up."
     />
     <meta property="og:site_name" content="ProfitCalc" />
     <meta property="og:locale" content="en_US" />
@@ -41,10 +41,10 @@
     <meta name="twitter:image" content="https://profitcalc.tech/og-image.png" />
     <meta name="twitter:image:alt" content="ProfitCalc - futures PnL, fees and ROI calculator" />
     <meta name="twitter:url" content="https://profitcalc.tech/" />
-    <meta name="twitter:title" content="Profit Calculator for Crypto Futures: PnL, Fees and ROI" />
+    <meta name="twitter:title" content="Profit Calculator: Free Crypto Futures PnL, Fees and ROI" />
     <meta
       name="twitter:description"
-      content="Free profit calculator for long and short crypto futures. Enter margin, leverage, entry and exit price to see net PnL, ROI, trading fees and final equity."
+      content="Free profit calculator for crypto futures. Enter entry, exit, margin and leverage to see net PnL, ROI and trading fees instantly, long or short. No sign-up."
     />
 
     <script type="application/ld+json" id="structured-data">{
@@ -56,7 +56,7 @@
       "@type": "WebApplication",
       "@id": "https://profitcalc.tech/#app",
       "publisher": {"@id": "https://profitcalc.tech/#organization"},
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "name": "ProfitCalc",
       "url": "https://profitcalc.tech/",
       "applicationCategory": "FinanceApplication",
@@ -85,10 +85,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What formulas does ProfitCalc use?",
+          "name": "What is the profit calculator formula?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Let I be investment (initial margin), L leverage, E entry price, T target price, f fee percent / 100 and p enabled payback percent / 100 (otherwise 0). Position value N = I × L; units Q = N / E; closing value C = Q × T. Gross PnL is C − N for long or N − C for short. Entry fee = N × f; exit fee = C × f; gross fees = entry fee + exit fee; payback = gross fees × p; total fees = gross fees − payback. Net PnL = gross PnL − total fees; ROI = net PnL / I × 100%; final equity = I + net PnL."
+            "text": "Net profit = gross PnL − trading fees, and ROI = net profit ÷ margin × 100%. In full: let I be investment (initial margin), L leverage, E entry price, T target price, f fee percent / 100 and p enabled payback percent / 100 (otherwise 0). Position value N = I × L; units Q = N / E; closing value C = Q × T. Gross PnL is C − N for long or N − C for short. Entry fee = N × f; exit fee = C × f; gross fees = entry fee + exit fee; payback = gross fees × p; total fees = gross fees − payback. Net PnL = gross PnL − total fees; ROI = net PnL / I × 100%; final equity = I + net PnL."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you calculate profit on a futures trade?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply margin by leverage to get the position value, then divide by the entry price to get the quantity. Profit on a long is quantity × (exit price − entry price); on a short it is quantity × (entry price − exit price). Subtract the entry and exit fees. For example, $1,000 at 10× from $50,000 to $55,000 is 0.2 units and $1,000 of gross profit; after $15.75 in fees at 0.075% per side, the net profit is $984.25."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do trading fees change profit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fees are charged on the full position value, once when you open and once when you close, so leverage raises their cost relative to your margin. At 0.075% per side, a $10,000 position costs about $15 per round trip. On $1,000 of margin that is 1.5%, so a trade that closes at the entry price still loses 1.5%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this profit calculator free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It is free to use, with no sign-up and no limit on the number of calculations. The math runs in your browser and the prices you type are not sent to a server. The page also loads Google Analytics and Google AdSense scripts."
           }
         },
         {
@@ -124,7 +148,7 @@
 </script>
 </head>
   <body class="bg-black">
-    <div id="root"></div>
+    <div id="root"><div class="min-h-screen"><div class="site-main"><section class="calculator"><div class="calculator-heading"><h1>Profit Calculator for Crypto Futures</h1><span>USD · Linear model</span></div><p style="padding:20px 16px;margin:0">Enter your entry price, exit price, margin and leverage to see net PnL, ROI and trading fees for a long or short trade.</p></section></div></div></div>
 <section id="method-summary" style="max-width:60rem;margin:3rem auto;padding:0 1.25rem;color:#e5e7eb;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.7">
   <h2 style="font-size:1.5rem;font-weight:700;color:#fff;margin:0 0 .75rem">How ProfitCalc works: futures PnL, fees and ROI</h2>
   <p style="margin:0 0 1rem">ProfitCalc is a linear USD-margined futures calculator. It answers one question: if I open a position with a given margin, leverage, entry price and target price, what is my profit or loss before and after trading fees? Every number is computed in your browser from the inputs above; nothing is sent to a server.</p>
@@ -167,8 +191,17 @@
   <h3 style="font-size:1.125rem;font-weight:600;color:#fff;margin:1.5rem 0 .5rem">How to read the result</h3>
   <p style="margin:0 0 1rem">Read ROI next to the fee assumption, not on its own. A high ROI on a small margin usually means high leverage, and the same leverage that multiplies a gain also multiplies a loss and brings the liquidation price closer. Run both a target and a stop-loss price through the calculator to see how much of the margin a realistic adverse move would take, and add funding costs separately for positions held longer than a few hours.</p>
 </section>
+<section id="faq" aria-labelledby="faq-title" style="max-width:60rem;margin:3rem auto;padding:0 1.25rem;color:#e5e7eb;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.7">
+  <h2 id="faq-title" style="font-size:1.5rem;font-weight:700;color:#fff;margin:0 0 .75rem">Profit calculator FAQ</h2>
+  <h3 style="font-size:1.125rem;font-weight:600;color:#fff;margin:1.5rem 0 .5rem">What is the profit calculator formula?</h3><p style="margin:0 0 1rem;overflow-wrap:anywhere">Net profit = gross PnL − trading fees, and ROI = net profit ÷ margin × 100%. In full: let I be investment (initial margin), L leverage, E entry price, T target price, f fee percent / 100 and p enabled payback percent / 100 (otherwise 0). Position value N = I × L; units Q = N / E; closing value C = Q × T. Gross PnL is C − N for long or N − C for short. Entry fee = N × f; exit fee = C × f; gross fees = entry fee + exit fee; payback = gross fees × p; total fees = gross fees − payback. Net PnL = gross PnL − total fees; ROI = net PnL / I × 100%; final equity = I + net PnL.</p>
+  <h3 style="font-size:1.125rem;font-weight:600;color:#fff;margin:1.5rem 0 .5rem">How do you calculate profit on a futures trade?</h3><p style="margin:0 0 1rem;overflow-wrap:anywhere">Multiply margin by leverage to get the position value, then divide by the entry price to get the quantity. Profit on a long is quantity × (exit price − entry price); on a short it is quantity × (entry price − exit price). Subtract the entry and exit fees. For example, $1,000 at 10× from $50,000 to $55,000 is 0.2 units and $1,000 of gross profit; after $15.75 in fees at 0.075% per side, the net profit is $984.25.</p>
+  <h3 style="font-size:1.125rem;font-weight:600;color:#fff;margin:1.5rem 0 .5rem">How do trading fees change profit?</h3><p style="margin:0 0 1rem;overflow-wrap:anywhere">Fees are charged on the full position value, once when you open and once when you close, so leverage raises their cost relative to your margin. At 0.075% per side, a $10,000 position costs about $15 per round trip. On $1,000 of margin that is 1.5%, so a trade that closes at the entry price still loses 1.5%.</p>
+  <h3 style="font-size:1.125rem;font-weight:600;color:#fff;margin:1.5rem 0 .5rem">Is this profit calculator free?</h3><p style="margin:0 0 1rem;overflow-wrap:anywhere">Yes. It is free to use, with no sign-up and no limit on the number of calculations. The math runs in your browser and the prices you type are not sent to a server. The page also loads Google Analytics and Google AdSense scripts.</p>
+  <h3 style="font-size:1.125rem;font-weight:600;color:#fff;margin:1.5rem 0 .5rem">What are the limitations?</h3><p style="margin:0 0 1rem;overflow-wrap:anywhere">This is a linear USD-denominated model with fixed units and exact entry and exit prices, not an exchange settlement engine. Funding, slippage, taxes, inverse contracts, maintenance margin and exchange-specific rules are not modeled. Final equity may be negative; no exchange loss cap is applied. Payback is a hypothetical reduction of both trading fees, not a guaranteed rebate. This is information, not financial advice.</p>
+  <h3 style="font-size:1.125rem;font-weight:600;color:#fff;margin:1.5rem 0 .5rem">Which inputs are accepted?</h3><p style="margin:0 0 1rem;overflow-wrap:anywhere">Entry, target, leverage and investment must be finite and greater than zero. Fee must be finite and nonnegative; no maximum fee or leverage is imposed. Enabled payback must be between 0% and 100%. Entry and target start blank. If both are blank, no result or error is shown; once either is entered, all required fields are checked. Reset restores blank prices, 10× leverage, $1,000 investment and 0.075% fee, disables payback and retains the selected direction. Derived position values, quantities, fees, PnL, ROI and equity must also remain finite; arithmetic overflow is rejected with a validation error.</p>
+</section>
 <noscript>
-<section class="semantic-copy" lang="en" aria-labelledby="method-summary-static"><h1 id="method-summary-static">ProfitCalc: formulas and assumptions</h1><p>Estimate long or short futures gross PnL, net PnL, ROI, trading fees and final equity from your own inputs. Enable JavaScript to use the interactive calculator. Values are calculated locally; analytics may still be loaded.</p><h2>What formulas does ProfitCalc use?</h2><p>Let I be investment (initial margin), L leverage, E entry price, T target price, f fee percent / 100 and p enabled payback percent / 100 (otherwise 0). Position value N = I × L; units Q = N / E; closing value C = Q × T. Gross PnL is C − N for long or N − C for short. Entry fee = N × f; exit fee = C × f; gross fees = entry fee + exit fee; payback = gross fees × p; total fees = gross fees − payback. Net PnL = gross PnL − total fees; ROI = net PnL / I × 100%; final equity = I + net PnL.</p><h2>What are the limitations?</h2><p>This is a linear USD-denominated model with fixed units and exact entry and exit prices, not an exchange settlement engine. Funding, slippage, taxes, inverse contracts, maintenance margin and exchange-specific rules are not modeled. Final equity may be negative; no exchange loss cap is applied. Payback is a hypothetical reduction of both trading fees, not a guaranteed rebate. This is information, not financial advice.</p><h2>Which inputs are accepted?</h2><p>Entry, target, leverage and investment must be finite and greater than zero. Fee must be finite and nonnegative; no maximum fee or leverage is imposed. Enabled payback must be between 0% and 100%. Entry and target start blank. If both are blank, no result or error is shown; once either is entered, all required fields are checked. Reset restores blank prices, 10× leverage, $1,000 investment and 0.075% fee, disables payback and retains the selected direction. Derived position values, quantities, fees, PnL, ROI and equity must also remain finite; arithmetic overflow is rejected with a validation error.</p><h2>Worked examples</h2><p>For a long trade with E = $50,000, T = $55,000, I = $1,000, L = 10 and fee = 0.075%: N = $10,000, Q = 0.2, C = $11,000, gross PnL = $1,000, entry fee = $7.50, exit fee = $8.25, total fees = $15.75, net PnL = $984.25, ROI = 98.425% (displayed 98.43%) and final equity = $1,984.25. With 20% payback, fees become $12.60 and net PnL becomes $987.40. A short to $45,000 gives gross PnL $1,000, fees $14.25 and net PnL $985.75. A flat $50,000 exit gives gross PnL $0 and net PnL −$15.</p><nav aria-label="English calculation guides"><a href="/guides/crypto-futures-profit-formula/">Crypto futures profit formula</a> <a href="/guides/leverage-roi-calculator/">Leverage and ROI</a> <a href="/guides/long-short-futures-pnl/">Long and short PnL</a> <a href="/guides/trading-fee-impact/">Trading fee impact</a><a href="/about">About ProfitCalc</a><a href="/methodology">Methodology</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></section>
+<section class="semantic-copy" lang="en" aria-labelledby="method-summary-static"><h2 id="method-summary-static">ProfitCalc: formulas and assumptions</h2><p>Estimate long or short futures gross PnL, net PnL, ROI, trading fees and final equity from your own inputs. Enable JavaScript to use the interactive calculator. Values are calculated locally; analytics may still be loaded.</p><h2>Worked examples</h2><p>For a long trade with E = $50,000, T = $55,000, I = $1,000, L = 10 and fee = 0.075%: N = $10,000, Q = 0.2, C = $11,000, gross PnL = $1,000, entry fee = $7.50, exit fee = $8.25, total fees = $15.75, net PnL = $984.25, ROI = 98.425% (displayed 98.43%) and final equity = $1,984.25. With 20% payback, fees become $12.60 and net PnL becomes $987.40. A short to $45,000 gives gross PnL $1,000, fees $14.25 and net PnL $985.75. A flat $50,000 exit gives gross PnL $0 and net PnL −$15.</p><nav aria-label="English calculation guides"><a href="/guides/crypto-futures-profit-formula/">Crypto futures profit formula</a> <a href="/guides/leverage-roi-calculator/">Leverage and ROI</a> <a href="/guides/long-short-futures-pnl/">Long and short PnL</a> <a href="/guides/trading-fee-impact/">Trading fee impact</a><a href="/about">About ProfitCalc</a><a href="/methodology">Methodology</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></nav></section>
 </noscript>
 <section id="guides-index" style="max-width:60rem;margin:3.5rem auto;padding:0 1.25rem;color:#e5e7eb;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.7">
   <h2 style="font-size:1.5rem;font-weight:700;color:#fff;margin:0 0 .5rem">Calculation guides</h2>

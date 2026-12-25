@@ -8,18 +8,21 @@ import path from 'node:path';
 const dist = process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.resolve(import.meta.dirname, '..', 'dist');
 const SITE = 'https://profitcalc.tech';
 const MODIFIED = '2026-12-24';
+const HOME_MODIFIED = '2026-12-25';
 const GA = `<script async src="https://www.googletagmanager.com/gtag/js?id=G-EP1ND9DJNG"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EP1ND9DJNG');</script>`;
 const CLICK = `<script>document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[data-affiliate-link]"):null;if(!a||typeof gtag!=="function")return;gtag("event","affiliate_click",{merchant:"amazon",placement:a.getAttribute("data-placement")||"guide",destination_host:a.hostname,page_path:location.pathname});},{capture:true});</script>`;
 
+// desc: search description when the generator's is too vague. more: guides with few internal links, added to "Related guides".
+// modified: set only when that page's content really changed; otherwise MODIFIED applies.
 // answer: one or two sentences a reader (or an answer engine) can quote without the rest of the page.
 const GUIDES = {
   'roi-formula': { title: 'ROI Formula: How to Calculate Return on Investment', answer: 'ROI (%) = (final value − initial cost) ÷ initial cost × 100. For example, buying for $1,200 and selling for $1,500 is a $300 profit and an ROI of 25% before fees.' },
-  'crypto-futures-profit-formula': { title: 'Crypto Futures Profit Formula With a Worked Example', answer: 'Futures profit = quantity × (exit price − entry price) − entry and exit fees, where quantity = margin × leverage ÷ entry price; reverse the prices for a short. For example, $1,000 at 10× from $50,000 to $55,000 with a 0.075% fee per side nets $984.25.' },
-  'leverage-roi-calculator': { title: 'Leverage ROI: Why 10× Is Not Simply 10× Profit', answer: 'ROI on margin ≈ leverage × price move − leverage × round-trip fee rate. For example, a 10% price rise at 10× with a 0.075% fee per side returns 98.43% on margin, not 100%, and a flat price already loses 1.5%.' },
-  'long-short-futures-pnl': { title: 'Long vs Short Futures PnL: Formulas and Examples', answer: 'Long PnL = quantity × (exit − entry); short PnL = quantity × (entry − exit); both pay fees on entry and exit. For example, on $10,000 of notional a fall from $50,000 to $46,000 costs a long $814.40 and pays a short $785.60 at 0.075% per side.' },
+  'crypto-futures-profit-formula': { modified: '2026-12-25', desc: 'The crypto futures profit formula in five steps: position size, quantity, gross PnL, fees and net profit. Worked $1,000 example at 10×, plus a losing trade.', more: ['break-even-price', 'inverse-vs-linear-pnl', 'funding-rate-cost'], title: 'Crypto Futures Profit Formula With a Worked Example', answer: 'Futures profit = quantity × (exit price − entry price) − entry and exit fees, where quantity = margin × leverage ÷ entry price; reverse the prices for a short. For example, $1,000 at 10× from $50,000 to $55,000 with a 0.075% fee per side nets $984.25.' },
+  'leverage-roi-calculator': { modified: '2026-12-25', desc: 'How leverage changes ROI on margin, with the formula and a worked 10% move at 2×, 10× and 50×. Includes trading fees, a flat price and liquidation distance.', more: ['liquidation-price-basics', 'position-sizing-risk', 'break-even-price'], title: 'Leverage ROI Calculator Guide: Formula and 10× Example', answer: 'ROI on margin ≈ leverage × price move − leverage × round-trip fee rate. For example, a 10% price rise at 10× with a 0.075% fee per side returns 98.43% on margin, not 100%, and a flat price already loses 1.5%.' },
+  'long-short-futures-pnl': { modified: '2026-12-25', desc: 'Calculate PnL on a long or short futures trade: both formulas, a side-by-side profit table at five exit prices, trading fees and the break-even price.', more: ['break-even-price', 'funding-rate-cost', 'inverse-vs-linear-pnl'], title: 'Long vs Short Futures PnL: Formulas and Examples', answer: 'Long PnL = quantity × (exit − entry); short PnL = quantity × (entry − exit); both pay fees on entry and exit. For example, on $10,000 of notional a fall from $50,000 to $46,000 costs a long $814.40 and pays a short $785.60 at 0.075% per side.' },
   'trading-fee-impact': { title: 'Futures Trading Fees: How Much They Cut Your Profit', answer: 'Fees are charged on the leveraged position value, once on entry and once on exit. For example, a 0.075% fee on $10,000 of notional costs about $15 per round trip, which is 1.5% of a $1,000 margin at 10×.' },
   'break-even-price': { title: 'Futures Break-Even Price After Fees: Long and Short', answer: 'For a long, break-even exit = entry × (1 + f) ÷ (1 − f); for a short, entry × (1 − f) ÷ (1 + f), where f is the fee per side. For example, a $50,000 entry at 0.075% breaks even at $50,075.04 long or $49,924.96 short.' },
-  'funding-rate-cost': { title: 'Perpetual Funding Rate Cost: Formula and Examples', answer: 'Funding payment = position notional × funding rate, paid at each funding time. For example, $10,000 of notional at 0.01% every 8 hours costs $3 a day, or 0.3% a day of a $1,000 margin; longs pay shorts when the rate is positive.' },
+  'funding-rate-cost': { modified: '2026-12-25', desc: 'Funding cost = position size × funding rate × number of payments. See what 0.01% every 8 hours costs per day and week at 10×, and when you get paid instead.', more: ['liquidation-price-basics', 'position-sizing-risk', 'inverse-vs-linear-pnl'], title: 'Perpetual Funding Rate Cost: Formula and Examples', answer: 'Funding payment = position notional × funding rate, paid at each funding time. For example, $10,000 of notional at 0.01% every 8 hours costs $3 a day, or 0.3% a day of a $1,000 margin; longs pay shorts when the rate is positive.' },
   'liquidation-price-basics': { title: 'Liquidation Price Formula for Leveraged Futures', answer: 'Approximate long liquidation price = entry × (1 − 1/leverage + maintenance margin rate); for a short, entry × (1 + 1/leverage − maintenance margin rate). For example, a 10× long from $50,000 with 0.5% maintenance margin liquidates near $45,250.' },
   'position-sizing-risk': { title: 'Position Size Formula: Risk per Trade and Stop Loss', answer: 'Position size = amount you accept losing ÷ stop distance. For example, risking 1% of a $10,000 account ($100) with a 2% stop gives a $5,000 position, which is 5× leverage on $1,000 of margin.' },
   'inverse-vs-linear-pnl': { title: 'Inverse vs Linear Futures: How PnL Is Calculated', answer: 'Linear PnL = quantity × (exit − entry), settled in a stablecoin; inverse long PnL = contract value × (1/entry − 1/exit), settled in the coin. For example, a $100 inverse contract from $50,000 to $55,000 earns about 0.0001818 BTC, worth $10 at the exit price.' },
@@ -47,10 +50,12 @@ for (const [slug, g] of Object.entries(GUIDES)) {
   const at = h.indexOf('<h2>FAQ</h2>');
   const faq = at < 0 ? [] : [...h.slice(at, h.indexOf('<nav class="related"')).matchAll(/<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)].map(m => [text(m[1]), text(m[2])]);
   if (!faq.length) throw new Error('no FAQ in ' + slug);
-  const desc = h.match(/<meta name="description" content="([^"]*)"/)[1];
+  let desc = h.match(/<meta name="description" content="([^"]*)"/)[1];
+  if (g.desc) { h = h.replaceAll(desc, () => g.desc); desc = g.desc; }
+  if (g.more) h = must(h, /(?<=<nav class="related"[\s\S]*?)<\/ul>/, g.more.map(s => `<li><a href="/guides/${s}/">${esc(GUIDES[s].title)}</a></li>`).join('') + '</ul>', 'related list');
   h = must(h, /<title>[\s\S]*?<\/title>/, `<title>${esc(g.title)}</title>`, 'title');
   h = must(h, /<meta property="og:title" content="[^"]*"\/>/, `<meta property="og:title" content="${esc(g.title)}"/>`, 'og:title');
-  h = h.replaceAll('"dateModified": "2026-12-09"', `"dateModified": "${MODIFIED}"`).replace('"@type": "Article", ', `"@type": "Article", "image": "${SITE}/og-image.png", `);
+  h = h.replaceAll('"dateModified": "2026-12-09"', `"dateModified": "${g.modified || MODIFIED}"`).replace('"@type": "Article", ', `"@type": "Article", "image": "${SITE}/og-image.png", `);
   h = must(h, /<\/h1>/, `</h1>\n<div class="answer"><p><strong>Short answer:</strong> ${esc(g.answer)}</p></div>`, 'h1');
   h = must(h, /<nav class="related"/, picks + '\n<nav class="related"', 'related');
   h = h.replace(/href="\/guides\/([a-z-]+)"/g, 'href="/guides/$1/"');
@@ -81,7 +86,8 @@ for (const f of pages) {
 }
 const rank = u => u === '/' ? 0 : u === '/guides/' ? 1 : u.startsWith('/guides/') ? 2 : 3;
 const urls = pages.map(urlOf).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
-fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${MODIFIED}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+const lastmod = u => u === '/' ? HOME_MODIFIED : GUIDES[u.split('/')[2]]?.modified || MODIFIED;
+fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${lastmod(u)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 
 // Checks: every internal link must answer 200 without a redirect; canonical = own URL; one title/description per page; JSON-LD parses.
 const bad = [], ok = new Set([...urls, ...[...files].filter(f => !f.endsWith('.html')).map(f => '/' + f)]), seen = {};

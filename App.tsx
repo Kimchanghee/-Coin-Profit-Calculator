@@ -45,7 +45,7 @@ const App: React.FC = () => {
 
       <footer className="text-center p-4 mt-8 text-gray-600 text-sm border-t border-gray-900">
         <p>{t('disclaimer')}</p>
-        <nav className="footer-links"><a href="/about">{t('about')}</a><a href="/methodology">{t('methodology')}</a><a href="/guides/" hrefLang="en">Guides</a><a href="/privacy" hrefLang="en">Privacy</a><a href="/terms" hrefLang="en">Terms</a></nav>
+        <nav className="footer-links"><a href="/about">{t('about')}</a><a href="/methodology">{t('methodology')}</a><a href="/guides/" hrefLang="en">Guides</a><a href="/privacy" hrefLang="en">Privacy</a><a href="/terms" hrefLang="en">Terms</a><a href="/contact" hrefLang="en">Contact</a></nav>
       </footer>
     </div>
   );

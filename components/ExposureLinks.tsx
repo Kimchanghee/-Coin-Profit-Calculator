@@ -1,6 +1,5 @@
 import React from 'react';
 import type { TranslationKey } from '../types';
-import referenceAnswers from '../data/calculator-reference.json';
 
 const guides: { href: string; label: TranslationKey }[] = [
   { href: '/guides/crypto-futures-profit-formula/', label: 'guide_formula' },
@@ -16,12 +15,7 @@ const ExposureLinks: React.FC<{ t: (key: TranslationKey) => string }> = ({ t }) 
       {guides.map(guide => <a key={guide.href} href={guide.href} hrefLang="en">{t(guide.label)}</a>)}
     </nav>
     <p>{t('model_limits')}</p>
-    <details>
-      <summary>{t('reference_answers')}</summary>
-      <div lang="en">{referenceAnswers.map(item => <article key={item.question}>
-        <h3>{item.question}</h3><p>{item.answer}</p>
-      </article>)}</div>
-    </details>
+    <p><a href="#faq" hrefLang="en">{t('reference_answers')}</a></p>
   </section>
 );
 

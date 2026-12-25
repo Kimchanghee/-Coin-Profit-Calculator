@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { PositionType } from '../types';
 import type { TranslationKey } from '../types';
 
@@ -29,6 +29,8 @@ const Calculator: React.FC<CalculatorProps> = ({ t, localeCode }) => {
   const [fee, setFee] = useState('0.075');
   const [paybackEnabled, setPaybackEnabled] = useState(false);
   const [paybackRate, setPaybackRate] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+  const resultRef = useRef<HTMLDivElement>(null);
 
   const calculation = useMemo<CalculationState>(() => {
     const shouldValidate = entryPrice.trim() !== '' || targetPrice.trim() !== '';
@@ -101,6 +103,7 @@ const Calculator: React.FC<CalculatorProps> = ({ t, localeCode }) => {
   }, [entryPrice, targetPrice, leverage, investment, fee, positionType, paybackEnabled, paybackRate, t]);
 
   const resetFields = () => {
+    setSubmitted(false);
     setEntryPrice('');
     setTargetPrice('');
     setLeverage('10');
@@ -139,6 +142,13 @@ const Calculator: React.FC<CalculatorProps> = ({ t, localeCode }) => {
     { id: 'fee', label: 'fee_rate', value: fee, set: setFee },
   ] as const;
   const data = calculation.data;
+  const error = calculation.error || (submitted && !data ? t('error_required_fields') : '');
+  // Results update while typing. The button takes a phone user to the result, or to the first empty field.
+  const showResult = () => {
+    setSubmitted(true);
+    if (data) resultRef.current?.scrollIntoView({ block: 'nearest' });
+    else document.getElementById(fields.find(field => field.value.trim() === '')?.id ?? 'entryPrice')?.focus();
+  };
   const preset = (target: string) => {
     setEntryPrice('50000'); setTargetPrice(target); setInvestment('1000');
     setLeverage('10'); setFee('0.075'); setPositionType(PositionType.LONG);
@@ -157,15 +167,16 @@ const Calculator: React.FC<CalculatorProps> = ({ t, localeCode }) => {
             <label htmlFor={field.id}>{t(field.label)}</label>
             <input id={field.id} type="number" inputMode="decimal" step="any" value={field.value} placeholder={'placeholder' in field ? field.placeholder : undefined} onChange={e => field.set(e.target.value)} />
           </div>)}</div>
+          <button className="calculate" onClick={showResult}>{t('calculate_button')}</button>
+          {error && <p className="error" role="alert">{error}</p>}
           <div className="payback"><label htmlFor="paybackToggle">{t('referral_payback_toggle')}</label><input id="paybackToggle" type="checkbox" checked={paybackEnabled} onChange={() => setPaybackEnabled(!paybackEnabled)} />
           {paybackEnabled && <div className="wide"><label htmlFor="paybackRate">{t('referral_payback_rate')}</label><input id="paybackRate" type="number" inputMode="decimal" step="any" value={paybackRate} onChange={e => setPaybackRate(e.target.value)} placeholder="20" /></div>}</div>
           <div className="preset-panel"><p>{t('presets_note')}</p><div className="preset-buttons"><button onClick={() => preset('55000')}>{t('preset_up')}</button><button onClick={() => preset('45000')}>{t('preset_down')}</button><button onClick={() => preset('50000')}>{t('preset_flat')}</button></div></div>
           <button className="reset" onClick={resetFields}>{t('reset_button')}</button>
-          {calculation.error && <p className="error" role="alert">{calculation.error}</p>}
         </section>
         <aside className="result-panel" aria-labelledby="result-title">
           <h2 id="result-title">{t('results_title')}</h2>
-          <div className={'result-display ' + (data && data.netPnl < 0 ? 'negative' : '')} aria-live="polite" aria-atomic="true">
+          <div ref={resultRef} className={'result-display ' + (data && data.netPnl < 0 ? 'negative' : '')} aria-live="polite" aria-atomic="true">
             <span>{t('pnl')}</span><strong data-result="net">{data ? formatCurrency(data.netPnl) : '–'}</strong>
             <div className="roi"><span>{t('roi')}</span><b data-result="roi">{data ? formatPercentage(data.roi) + '%' : '–'}</b></div>
             {!data && <p>{t('empty_result')}</p>}

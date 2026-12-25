@@ -60,7 +60,12 @@ if(locales.length!==10) throw new Error('Locale count regression');
 for(const file of locales){const data=JSON.parse(fs.readFileSync(path.join(repoRoot,'locales',file),'utf8'));for(const key of Object.keys(english)){if(typeof data[key]!=='string'||!data[key].trim())throw new Error(file+' missing '+key);}}
 const index=fs.readFileSync(path.join(repoRoot,'index.html'),'utf8');
 const schema=JSON.parse(index.match(/<script type="application\/ld\+json" id="structured-data">([\s\S]*?)<\/script>/)[1]);
-for(const item of schema['@graph'].find(x=>x['@type']==='FAQPage').mainEntity){if(!index.includes('<h2>'+item.name+'</h2><p>'+item.acceptedAnswer.text+'</p>'))throw new Error('FAQ body/schema mismatch');}
+// The FAQ is plain visible HTML in index.html, so the text is on the page with or without JavaScript.
+const visibleFaq=[...index.match(/<section id="faq"[\s\S]*?<\/section>/)[0].matchAll(/<h3[^>]*>([\s\S]*?)<\/h3><p[^>]*>([\s\S]*?)<\/p>/g)].map(m=>m.slice(1).map(s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')));
+for(const item of schema['@graph'].find(x=>x['@type']==='FAQPage').mainEntity){if(!visibleFaq.some(([q,a])=>q===item.name&&a===item.acceptedAnswer.text))throw new Error('FAQ body/schema mismatch: '+item.name);}
+if(visibleFaq.length<5||visibleFaq.length!==schema['@graph'].find(x=>x['@type']==='FAQPage').mainEntity.length)throw new Error('FAQ body/schema count mismatch');
+if((index.match(/<h1[ >]/g)||[]).length!==1||!index.includes('<h1>'+english.calculator_title+'</h1>'))throw new Error('Static H1 differs from the app H1');
+if(!index.includes('<title>'+english.title+'</title>')||!index.includes('content="'+english.description+'"'))throw new Error('Static title or description differs from locales/en.json');
 const staticPages = [
   ['public/about.html','https://profitcalc.tech/about'],
   ['public/methodology.html','https://profitcalc.tech/methodology'],
@@ -125,13 +130,8 @@ for (const args of [
 const fallback = index.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1];
 if (!fallback?.includes('class="semantic-copy"')) throw new Error('Semantic fallback must be no-JS only');
 if (index.replace(/<noscript>[\s\S]*?<\/noscript>/g, '').includes('class="semantic-copy"')) throw new Error('Duplicate always-visible fallback');
-const reference = JSON.parse(fs.readFileSync(path.join(repoRoot, 'data/calculator-reference.json'), 'utf8'));
-const faq = schema['@graph'].find(x => x['@type'] === 'FAQPage').mainEntity;
-for (const [i, item] of reference.entries()) {
-  if (item.question !== faq[i].name || item.answer !== faq[i].acceptedAnswer.text || !fallback.includes(item.answer)) throw new Error('React/static/schema FAQ drift');
-}
 const linksSource = fs.readFileSync(path.join(repoRoot, 'components/ExposureLinks.tsx'), 'utf8');
-if (!linksSource.includes('referenceAnswers.map') || !appSource.includes('<ExposureLinks t={t} />')) throw new Error('React guides or answers missing');
+if (!linksSource.includes('href="#faq"') || !appSource.includes('<ExposureLinks t={t} />')) throw new Error('React guides or FAQ link missing');
 const guideContracts = {
   'crypto-futures-profit-formula': ['From margin to position quantity', '$984.25'],
   'leverage-roi-calculator': ['$196.85', '98.43%', '$4,921.25'],
@@ -161,7 +161,7 @@ for (const [name, actual, expected] of [
   ['small gain after fees', calculate('LONG', 50000, 50050, 10, 1000, .075), {netPnl:-5.0075,roi:-.50075}],
 ]) for (const key of Object.keys(expected)) if (!close(actual[key], expected[key])) throw new Error(name + ' example mismatch');
 if (!fs.readFileSync(path.join(repoRoot, '.gitignore'), 'utf8').split(/\r?\n/).includes('releases/')) throw new Error('Release ZIP is not ignored');
-console.log('Review regressions passed: overflow guards, fallback visibility, React FAQ parity, substantive guides and ignored ZIP.');
+console.log('Review regressions passed: overflow guards, fallback visibility, FAQ link, substantive guides and ignored ZIP.');
 
 const percentageStart = calculatorSource.indexOf('    const factor = 100;');
 const percentageEnd = calculatorSource.indexOf('  };', percentageStart);
